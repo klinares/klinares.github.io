@@ -35,7 +35,7 @@ R/build_profile_readme.R     writes ../klinares/README.md from data/projects.yml
 The chat panel embeds `chat/`, a small Shiny app (shinychat + ellmer) in which an AI version of me
 answers questions about my work, in my voice, using Gemma 4 through OpenRouter. It knows only what is
 in `chat/knowledge.md` (built from this site's own files) and follows the rules in `chat/persona.md`.
-The OpenRouter key is a secret on the host only; nothing in this repository holds it.
+The OpenRouter key lives only in the git-ignored `chat/.Renviron` that ships with the app.
 
 - **After editing** `index.qmd`, `data/projects.yml` or `data/courses.yml`, rebuild what the chat knows:
   `Rscript --no-init-file chat/build_knowledge.R`, then commit `chat/knowledge.md`.
@@ -43,14 +43,15 @@ The OpenRouter key is a secret on the host only; nothing in this repository hold
 - **Limits** (top of `chat/app.R`): 20 questions per visit, 400 a day in all. Also set a credit limit
   on the OpenRouter key itself as the hard stop.
 
-### Deploy on Posit Connect Cloud
+### Deploy (shinyapps.io)
 
-1. Sign in at connect.posit.cloud with GitHub.
-2. Publish → Shiny → repository `klinares/klinares.github.io`, branch `main`, primary file `chat/app.R`
-   (Connect Cloud reads `chat/manifest.json` for the R packages; refresh it with
-   `rsconnect::writeManifest("chat")` when packages change).
-3. Under the advanced settings, add the variable `OPENROUTER_API_KEY` with your key, marked secret.
-4. Publish. Copy the app's URL into `CHAT_URL` at the top of `assets/site.js`, commit and push.
+The app runs at https://klinares.shinyapps.io/chat/ and `CHAT_URL` in `assets/site.js` points there.
+
+- The key lives in `chat/.Renviron` (`OPENROUTER_API_KEY=...`), which is uploaded with the app but is
+  git-ignored, so it never reaches this public repository. Never commit it.
+- To update the chat (new code, or rebuilt `knowledge.md` / `corpus.rds`), redeploy from R:
+  `rsconnect::deployApp("chat", appName = "chat")`.
+- Set a credit limit on the OpenRouter key as the hard spending stop.
 
 ## Notes
 

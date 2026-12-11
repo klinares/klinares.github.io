@@ -5,9 +5,9 @@
 #   a search of their READMEs and docs (chat/corpus.rds, built by chat/build_corpus.R) and live
 #   listing and reading of any text file. Gemma 4 through OpenRouter; streaming with shinychat.
 #
-#   The key: the environment variable OPENROUTER_API_KEY, set as a secret on the host
-#   (Posit Connect Cloud: the content's Variables). It is read on the server only and never sent to
-#   the browser. Nothing in this repository holds it.
+#   The key: the environment variable OPENROUTER_API_KEY, from chat/.Renviron, which is deployed
+#   with the app to shinyapps.io and git-ignored. It is read on the server only and never sent to
+#   the browser. Nothing committed to this repository holds it.
 #
 #   Run locally:  shiny::runApp("chat")   with OPENROUTER_API_KEY in your environment.
 

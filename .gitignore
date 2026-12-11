@@ -4,3 +4,8 @@
 .Rhistory
 .RData
 .Rproj.user/
+
+# Chat app: the OpenRouter key and shinyapps.io deploy records stay local.
+chat/.Renviron
+.Renviron
+chat/rsconnect/

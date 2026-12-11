@@ -1,10 +1,10 @@
 /* site.js: theme toggle, scroll motion, project filters and the "Ask Kevin" chat panel. */
 
 // ---- Where the chat lives ---------------------------------------------------
-// The URL of the hosted "Ask Kevin" Shiny app in chat/ (on Posit Connect Cloud). The OpenRouter
+// The URL of the hosted "Ask Kevin" Shiny app in chat/ (on shinyapps.io). The OpenRouter
 // key lives only on that host, as a secret; nothing here touches it.
 // Leave it empty and the panel says the assistant is on its way.
-const CHAT_URL = "";
+const CHAT_URL = "https://klinares.shinyapps.io/chat/";
 
 (() => {
   const root = document.documentElement;
