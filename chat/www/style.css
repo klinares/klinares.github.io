@@ -1,0 +1,44 @@
+/* Ask Kevin: matches klinares.github.io. Dark by default; ?theme=light (set by the site) flips it. */
+:root, html[data-theme="dark"] {
+  --bs-body-bg: #07090f; --bs-body-color: #e9edf4; --bs-emphasis-color: #ffffff;
+  --bs-secondary-color: #b4bccb; --bs-tertiary-color: #7d8799;
+  --bs-border-color: rgba(255,255,255,.12); --bs-secondary-bg: #10151f; --bs-tertiary-bg: #0d121b;
+  --bs-primary: #f08a62; --bs-link-color: #f08a62; --bs-link-hover-color: #f6ad8f;
+  --user-bubble: rgba(240,138,98,.14);
+  color-scheme: dark;
+}
+html[data-theme="light"] {
+  --bs-body-bg: #fbfaf8; --bs-body-color: #12161f; --bs-emphasis-color: #000000;
+  --bs-secondary-color: #4a5263; --bs-tertiary-color: #7a8293;
+  --bs-border-color: rgba(17,21,29,.14); --bs-secondary-bg: #ffffff; --bs-tertiary-bg: #f4f2ee;
+  --bs-primary: #d9542b; --bs-link-color: #d9542b; --bs-link-hover-color: #a63d1c;
+  --user-bubble: rgba(217,84,43,.09);
+  color-scheme: light;
+}
+body { background: var(--bs-body-bg); color: var(--bs-body-color); font-size: 15px; }
+shiny-chat-container { padding: 1rem 1rem .6rem; }
+shiny-chat-messages { gap: 1rem; }
+shiny-user-message { background: var(--user-bubble) !important; border: none !important; border-radius: 16px 16px 4px 16px !important; }
+shiny-chat-message .message-icon { color: var(--bs-primary); border-color: var(--bs-border-color); }
+shiny-chat-input textarea {
+  background: var(--bs-secondary-bg) !important; color: var(--bs-body-color) !important;
+  border: 1px solid var(--bs-border-color) !important; border-radius: 14px !important;
+}
+shiny-chat-input textarea:focus { border-color: var(--bs-primary) !important; box-shadow: none !important; }
+shiny-chat-input button { color: var(--bs-primary) !important; }
+.suggestion {
+  color: var(--bs-link-color) !important; text-decoration: none !important; cursor: pointer;
+  border-bottom: 1px dashed currentColor;
+}
+.chat-note { font-size: .72rem; color: var(--bs-tertiary-color); text-align: center; margin-top: .4rem; }
+pre, code { background: var(--bs-tertiary-bg) !important; border-radius: 6px; }
+code { color: var(--bs-emphasis-color) !important; padding: .1em .35em; font-size: .86em; }
+pre code { padding: 0; }
+a { color: var(--bs-link-color); }
+/* The site's chat panel is narrow: one column of suggestions, nothing wider than the frame. */
+html, body { overflow-x: hidden; }
+.shiny-chat-messages, shiny-chat-container { min-width: 0 !important; max-width: 100% !important; }
+.shiny-chat-suggestion-list { grid-template-columns: minmax(0, 1fr) !important; }
+@media (min-width: 560px) { .shiny-chat-suggestion-list { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+body.bslib-page-fill { height: 100vh; }
+body.bslib-page-fill > shiny-chat-container { flex: 1 1 auto !important; min-height: 0; }

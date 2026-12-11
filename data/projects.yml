@@ -215,7 +215,7 @@
 
 - group: found
   title: "RAG Time: An AI Survey Methodologist"
-  repo: https://github.com/klinares/SurvAI_Expert
+  repo: https://github.com/klinares/DrSvyR/tree/main/SurvAI_Expert
   summary: >-
     A retrieval-augmented Shiny assistant that answers survey-methodology questions
     only over indexed JPSM coursework and two open survey textbooks, citing its sources

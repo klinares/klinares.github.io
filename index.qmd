@@ -25,7 +25,7 @@ listing:
       <div class="cta fade-up" style="--d: 600ms">
         <button class="btn-x primary" data-open-chat>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          Ask my AI methodologist
+          Ask me about my work
         </button>
         <a class="btn-x" href="#work">See the work
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
@@ -53,6 +53,32 @@ listing:
     <div class="stat"><div class="num" data-count="3.96">0</div><div class="lbl">Cumulative GPA, JPSM</div></div>
     <div class="stat"><div class="num" data-count="2">0</div><div class="lbl">Master's degrees: survey &amp; data science (UMD), psychology (Cal State LA)</div></div>
   </div>
+
+  <section class="section" id="about">
+    <div class="about-grid">
+      <div class="about-side">
+        <p class="kicker fade-up">About</p>
+        <p class="quote" data-split>I ask the right questions, and then I check the answers.</p>
+        <div class="creds stagger">
+          <div class="cred"><b>MS</b>Survey and Data Science, UMD JPSM &amp; Michigan SRC</div>
+          <div class="cred"><b>MA</b>Psychology, California State University, Los Angeles</div>
+          <div class="cred"><b>PG</b>Postgraduate work in Human Development, University of Illinois Urbana-Champaign</div>
+          <div class="cred"><b>TSE</b>Groves et al.; TEF, Amaya, Biemer &amp; Kinyon (2020)</div>
+        </div>
+      </div>
+      <div class="prose fade-up">
+```
+
+I am a survey methodologist working at the intersection of measurement science, probability sampling, and applied data science. My research training comes through the **University of Maryland Joint Program in Survey Methodology (JPSM)** and the **University of Michigan Survey Research Center**, where I earned an **MS in Survey and Data Science**; I also hold an **MA in Psychology** from **California State University, Los Angeles**, and completed postgraduate work in **Human Development** at the **University of Illinois Urbana-Champaign**.
+
+My work spans probability sample design, latent variable modeling, multilevel and Bayesian methods, and the responsible integration of machine learning and large language models into survey research workflows. My methodological foundation rests on the **Total Survey Error (TSE) framework** developed by Groves and colleagues, extended through the **Total Error Framework (TEF)** of Amaya, Biemer, and Kinyon (2020), which adapts TSE to non-probability and Big Data sources such as social media, administrative records, and AI-generated content. The [methods atlas](methods.html) lays that foundation out interactively.
+
+I am especially interested in measurement validity (how new tools affect what we are actually measuring) and in building reproducible, transparent analytic pipelines that make methodological decisions easy to audit. Most of it is built in **R**, around the tidyverse, and rendered through **Quarto** and **Shiny**.
+
+```{=html}
+      </div>
+    </div>
+  </section>
 
   <section class="section" id="focus">
     <div class="section-head">
@@ -125,37 +151,12 @@ listing:
     </div>
   </section>
 
-  <section class="section" id="about">
-    <div class="about-grid">
-      <div class="about-side">
-        <p class="kicker fade-up">About</p>
-        <p class="quote" data-split>I ask the right questions, and then I check the answers.</p>
-        <div class="creds stagger">
-          <div class="cred"><b>MS</b>Survey and Data Science, UMD JPSM &amp; Michigan SRC</div>
-          <div class="cred"><b>MA</b>Psychology, California State University, Los Angeles</div>
-          <div class="cred"><b>PG</b>Postgraduate work in Human Development, University of Illinois Urbana-Champaign</div>
-          <div class="cred"><b>TSE</b>Groves et al.; TEF, Amaya, Biemer &amp; Kinyon (2020)</div>
-        </div>
-      </div>
-      <div class="prose fade-up">
-```
-
-I am a survey methodologist working at the intersection of measurement science, probability sampling, and applied data science. My research training comes through the **University of Maryland Joint Program in Survey Methodology (JPSM)** and the **University of Michigan Survey Research Center**, where I earned an **MS in Survey and Data Science**; I also hold an **MA in Psychology** from **California State University, Los Angeles**, and completed postgraduate work in **Human Development** at the **University of Illinois Urbana-Champaign**.
-
-My work spans probability sample design, latent variable modeling, multilevel and Bayesian methods, and the responsible integration of machine learning and large language models into survey research workflows. My methodological foundation rests on the **Total Survey Error (TSE) framework** developed by Groves and colleagues, extended through the **Total Error Framework (TEF)** of Amaya, Biemer, and Kinyon (2020), which adapts TSE to non-probability and Big Data sources such as social media, administrative records, and AI-generated content. The [methods atlas](methods.html) lays that foundation out interactively.
-
-I am especially interested in measurement validity (how new tools affect what we are actually measuring) and in building reproducible, transparent analytic pipelines that make methodological decisions easy to audit. Most of it is built in **R**, around the tidyverse, and rendered through **Quarto** and **Shiny**.
-
-```{=html}
-      </div>
-    </div>
-  </section>
 
   <section class="cta-band fade-up" id="ask">
     <p class="kicker" style="justify-content:center">Ask me</p>
-    <h2>Talk to my <span class="serif grad-text">AI methodologist</span>.</h2>
-    <p>It answers survey methodology questions from the graduate coursework and open textbooks I indexed, and shows its sources.</p>
-    <div class="typing" data-lines='["How do I compute a design effect for a cluster sample?","Only 12% answered our web survey. Can I use it?","When should I use latent class analysis instead of k-means?","How do LLMs change measurement error?"]'></div>
+    <h2>Ask me <span class="serif grad-text">about my work</span>.</h2>
+    <p>An AI version of me answers questions about my projects, methods and training, in my voice, from what's on this site. It's an AI, so it can be wrong.</p>
+    <div class="typing" data-lines='["What is Latent-to-Language about?","How did you design the Detroit transportation sample?","Why does total survey error matter for LLM data?","What did you study at JPSM?"]'></div>
     <div class="cta">
       <button class="btn-x primary" data-open-chat>Start a conversation</button>
       <a class="btn-x" href="methods.html">Explore the methods atlas</a>

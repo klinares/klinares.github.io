@@ -1,10 +1,10 @@
-/* site.js: theme toggle, scroll motion, project filters and the SurvAI chat panel. */
+/* site.js: theme toggle, scroll motion, project filters and the "Ask Kevin" chat panel. */
 
 // ---- Where the chat lives ---------------------------------------------------
-// The URL of the hosted SurvAI Expert Shiny app (shinyapps.io, a Hugging Face Space, Posit
-// Connect...). The OpenRouter key lives only on that host, as a secret; nothing here touches it.
+// The URL of the hosted "Ask Kevin" Shiny app in chat/ (on Posit Connect Cloud). The OpenRouter
+// key lives only on that host, as a secret; nothing here touches it.
 // Leave it empty and the panel says the assistant is on its way.
-const SURVAI_URL = "";
+const CHAT_URL = "";
 
 (() => {
   const root = document.documentElement;
@@ -121,18 +121,18 @@ const SURVAI_URL = "";
     document.querySelectorAll(".semester[id]").forEach(s => so.observe(s));
   }
 
-  // ---- SurvAI chat panel -----------------------------------------------------
+  // ---- "Ask Kevin" chat panel --------------------------------------------------
   const CHAT_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
   const panel = document.createElement("div");
   panel.className = "survai"; panel.setAttribute("role", "dialog");
-  panel.setAttribute("aria-label", "Chat with my AI survey methodologist");
+  panel.setAttribute("aria-label", "Chat with an AI version of Kevin");
   panel.setAttribute("aria-hidden", "true");
   panel.innerHTML = `
     <div class="survai-head">
       <div class="survai-avatar">KL</div>
       <div class="survai-who">
         <strong>Ask Kevin <span class="ai-badge">AI</span></strong>
-        <span>An AI survey methodologist that answers in my voice, from my coursework. It can be wrong.</span>
+        <span>An AI version of me that answers questions about my work, from this site. It can be wrong.</span>
       </div>
       <a class="survai-icon" target="_blank" rel="noopener" title="Open in a new tab" aria-label="Open in a new tab" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
@@ -161,11 +161,12 @@ const SURVAI_URL = "";
     panel.classList.add("open"); panel.setAttribute("aria-hidden", "false"); fab.classList.add("hidden");
     if (loaded) return;
     loaded = true;
-    if (!SURVAI_URL) { msg.innerHTML = "My AI methodologist is moving in. For now, find me on <a href='https://github.com/klinares' target='_blank' rel='noopener'>GitHub</a>."; panel.classList.add("idle"); return; }
-    msg.textContent = "Waking up the methodologist… the first visit can take half a minute.";
-    ext.href = SURVAI_URL; ext.hidden = false;
+    if (!CHAT_URL) { msg.innerHTML = "My AI stand-in is on its way. For now, find me on <a href='https://github.com/klinares' target='_blank' rel='noopener'>GitHub</a>."; panel.classList.add("idle"); return; }
+    msg.textContent = "Waking up… the first visit can take a few seconds.";
+    const src = CHAT_URL + (CHAT_URL.includes("?") ? "&" : "?") + "theme=" + (root.dataset.theme || "dark");
+    ext.href = src; ext.hidden = false;
     const f = document.createElement("iframe");
-    f.src = SURVAI_URL; f.title = "SurvAI Expert"; f.loading = "eager";
+    f.src = src; f.title = "Ask Kevin (AI)"; f.loading = "eager";
     f.allow = "clipboard-write";
     f.addEventListener("load", () => panel.classList.add("ready"));
     body.appendChild(f);
