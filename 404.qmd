@@ -3,14 +3,16 @@ pagetitle: "Not found · Kevin Linares"
 ---
 
 ```{=html}
-<header class="hero hero-sm">
-  <p class="eyebrow">404 · nonresponse</p>
-  <h1>Page <em>not found</em></h1>
-  <p class="tagline">This unit is not on the frame.</p>
-  <nav class="hero-links" aria-label="Sections">
-    <a href="/">Portfolio</a>
-    <a href="/methods.html">Methods</a>
-    <a href="/coursework.html">Coursework</a>
-  </nav>
-</header>
+<section class="nf">
+  <div class="wrap">
+    <p class="code fade-up">404 · NONRESPONSE</p>
+    <h1 data-split>This unit is <span class="serif grad-text">not on the frame.</span></h1>
+    <p class="fade-up" style="--d:400ms">The page you asked for was never sampled. Try one of these instead.</p>
+    <div class="cta fade-up" style="--d:600ms">
+      <a class="btn-x primary" href="/">Portfolio</a>
+      <a class="btn-x" href="/methods.html">Methods atlas</a>
+      <a class="btn-x" href="/coursework.html">Coursework</a>
+    </div>
+  </div>
+</section>
 ```

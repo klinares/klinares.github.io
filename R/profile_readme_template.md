@@ -7,7 +7,8 @@
 <br/>
 
 `MS · Survey and Data Science`
-`MA · Psychology`
+`MA · Psychology, Cal State LA`
+`Postgraduate · Human Development, UIUC`
 
 <br/>
 

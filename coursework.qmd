@@ -25,52 +25,63 @@ listing:
 ---
 
 ```{=html}
-<header class="hero hero-sm">
-  <p class="eyebrow">Kevin Linares · Coursework</p>
-  <h1>Graduate <em>Coursework</em></h1>
-  <p class="tagline">University of Maryland Joint Program in Survey Methodology</p>
+<header class="page-hero">
+  <div class="wrap">
+    <p class="kicker fade-up">Coursework · UMD Joint Program in Survey Methodology</p>
+    <h1 data-split>The training <span class="serif grad-text">behind the work.</span></h1>
+    <p class="lead fade-up" style="--d: 500ms">Four semesters: a probability-sampling core, a three-term statistics and machine-learning sequence, the cognitive foundations of measurement, two semesters of Total Survey Error, and applied work in visualization, computing and consulting. Each course links to a reference summary and its syllabus.</p>
+  </div>
 </header>
+
+<div class="wrap">
+<div class="cw-layout">
+  <div class="cw-side">
+    <div class="cw-stat fade-up"><div class="num" data-count="3.96">0</div><div class="lbl">Cumulative GPA</div></div>
+    <div class="cw-stat fade-up" style="--d:120ms"><div class="num" data-count="18">0</div><div class="lbl">SURV courses</div></div>
+    <nav class="cw-nav" aria-label="Semesters">
+      <a href="#sem-fall-2024">Fall 2024</a>
+      <a href="#sem-spring-2025">Spring 2025</a>
+      <a href="#sem-fall-2025">Fall 2025</a>
+      <a href="#sem-spring-2026">Spring 2026</a>
+    </nav>
+  </div>
+  <div>
 ```
 
-::: {.lede}
-This page documents the graduate training behind the work in my portfolio. Across four semesters I completed a probability-sampling core, a three-term statistics and machine-learning sequence, the cognitive and communicative foundations of survey measurement, two semesters of Total Survey Error, and applied training in data visualization, computing, and consulting for real-world clients. The result is the ability to design a probability sample under realistic precision and cost constraints, analyze complex survey data with appropriate variance estimation, integrate Big Data and machine-learning methods responsibly into a survey workflow, and reason coherently about data quality across both designed and found data. Each course below links to a reference summary and its syllabus; courses are listed in the order taken.
-:::
-
-```{=html}
-<div class="stat-card">
-  <div class="stat"><p class="stat-num">3.96</p><p class="stat-label">Cumulative<br>GPA</p></div>
-  <div class="stat"><p class="stat-num">18</p><p class="stat-label">SURV<br>Courses</p></div>
-</div>
-```
-
-::: {.semester}
+::: {#sem-fall-2024 .semester}
 <h2 class="semester-name">Fall 2024</h2>
 ::: {#fall-2024}
 :::
 :::
 
-::: {.semester}
+::: {#sem-spring-2025 .semester}
 <h2 class="semester-name">Spring 2025</h2>
 ::: {#spring-2025}
 :::
 :::
 
-::: {.semester}
+::: {#sem-fall-2025 .semester}
 <h2 class="semester-name">Fall 2025</h2>
 ::: {#fall-2025}
 :::
 :::
 
-::: {.semester}
+::: {#sem-spring-2026 .semester}
 <h2 class="semester-name">Spring 2026</h2>
 ::: {#spring-2026}
 :::
 :::
 
-::: {.program-block}
+::: {.program-block .fade-up}
 [Program]{.program-label}
 
 <h3 class="program-title">MS, Survey and Data Science</h3>
 
 Joint Program in Survey Methodology, University of Maryland, in partnership with the Program in Survey and Data Science at the University of Michigan Survey Research Center. Program details and course catalog at [jpsm.umd.edu](https://jpsm.umd.edu/). Syllabi and reference summaries are in this site's [courses folder on GitHub](https://github.com/klinares/klinares.github.io/tree/main/courses).
 :::
+
+```{=html}
+  </div>
+</div>
+</div>
+```

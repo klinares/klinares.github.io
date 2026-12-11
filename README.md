@@ -12,7 +12,11 @@ courses/                     per-course reference summaries + syllabi, copied as
 data/projects.yml            every project card AND the profile README badges
 data/courses.yml             every course card
 _templates/*.ejs             card markup for the two listings
-assets/theme.scss            the design system (palette, type, hairline cards)
+assets/theme.scss            the design system (dark/light variables, motion, chat panel)
+assets/film.js               the homepage hero: a five-scene particle animation on a canvas
+assets/site.js               theme toggle, scroll reveals, project filters, the SurvAI chat panel
+assets/head.html             sets dark/light before first paint
+assets/scripts.html          loads site.js and film.js on every page
 assets/favicon.svg
 R/build_profile_readme.R     writes ../klinares/README.md from data/projects.yml
 .github/workflows/publish.yml  render + deploy to GitHub Pages on push to main
@@ -24,6 +28,13 @@ R/build_profile_readme.R     writes ../klinares/README.md from data/projects.yml
 - **Preview:** `quarto preview`
 - **Update the GitHub profile README:** `Rscript R/build_profile_readme.R --dry-run`, then without `--dry-run`; commit and push in `../klinares`.
 - **Publish:** push to `main`; the workflow renders and deploys.
+
+## The chat ("Ask me")
+
+The chat panel embeds the hosted SurvAI Expert Shiny app (`DrSvyR/SurvAI_Expert`) in an iframe.
+The OpenRouter key is a secret on the Shiny host only; nothing in this repository holds it.
+Once the app is deployed, put its URL in `SURVAI_URL` at the top of `assets/site.js`.
+Until then the panel says the assistant is on its way.
 
 ## Notes
 

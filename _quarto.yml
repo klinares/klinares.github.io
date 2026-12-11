@@ -11,6 +11,8 @@ project:
     - methods.html          # self-contained TSE atlas, served untouched
     - courses/**
     - assets/favicon.svg
+    - assets/site.js
+    - assets/film.js
 
 website:
   title: "Kevin Linares"
@@ -21,20 +23,20 @@ website:
   page-navigation: false
   search: false
   navbar:
-    background: primary
     left:
-      - text: "Projects"
-        href: index.qmd#projects
+      - text: "Work"
+        href: index.qmd#work
       - text: "Methods"
         href: methods.html
       - text: "Coursework"
         href: coursework.qmd
+      - text: "Ask me"
+        href: index.qmd#ask
     right:
       - icon: github
         href: https://github.com/klinares
         aria-label: GitHub
   page-footer:
-    background: primary
     center: >-
       Kevin Linares · University of Maryland JPSM ·
       University of Michigan Survey Research Center ·
@@ -50,3 +52,5 @@ format:
     link-external-icon: false
     smooth-scroll: true
     lang: en
+    include-in-header: assets/head.html
+    include-after-body: assets/scripts.html

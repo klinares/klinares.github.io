@@ -33,6 +33,15 @@
     kappa .645 → .667 → .675 on LAPOP), and the anchor helps most under heavy masking.
     Because LLM and tree-based imputers carry structurally different error, the paper
     argues for stacking them rather than choosing one.
+  # chart: optional animated bar chart on the featured card. Bars run from `from` to `to`.
+  chart:
+    title: "Weighted κ · Claude Sonnet · LAPOP · axis from .60"
+    from: 0.60
+    to: 0.70
+    rows:
+      - {label: "Tier 1", value: 0.645}
+      - {label: "Tier 2", value: 0.667}
+      - {label: "Tier 3", value: 0.675}
   links:
     - text: "Manuscript (PDF)"
       href: https://github.com/klinares/Latent_to_Language/blob/main/manuscript/final_paper_linares.pdf

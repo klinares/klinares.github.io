@@ -7,121 +7,159 @@ listing:
     template: _templates/projects.ejs
     include: {group: featured}
     sort: false
-  - id: measurement
+  - id: all-projects
     contents: data/projects.yml
     template: _templates/projects.ejs
-    include: {group: measurement}
-    sort: false
-  - id: design
-    contents: data/projects.yml
-    template: _templates/projects.ejs
-    include: {group: design}
-    sort: false
-  - id: found
-    contents: data/projects.yml
-    template: _templates/projects.ejs
-    include: {group: found}
-    sort: false
-  - id: modeling
-    contents: data/projects.yml
-    template: _templates/projects.ejs
-    include: {group: modeling}
+    exclude: {group: featured}
     sort: false
 ---
 
 ```{=html}
-<header class="hero">
-  <p class="eyebrow">Portfolio · github.com/klinares</p>
-  <h1>Kevin <em>Linares</em></h1>
-  <p class="tagline">Survey Methodologist · Data Scientist · R &amp; Quarto Practitioner</p>
-</header>
-```
-
-::: {.rule-label}
-About
-:::
-
-::: {.prose}
-I am a survey methodologist working at the intersection of measurement science, probability sampling, and applied data science. My research training comes through the **University of Maryland Joint Program in Survey Methodology (JPSM)** and the **University of Michigan Survey Research Center**, where I earned an **MS in Survey and Data Science**; I also hold an **MA in Psychology**.
-
-My work spans probability sample design, latent variable modeling, multilevel and Bayesian methods, and the responsible integration of machine learning and large language models into survey research workflows. My methodological foundation rests on the **Total Survey Error (TSE) framework** developed by Groves and colleagues, extended through the **Total Error Framework (TEF)** of Amaya, Biemer, and Kinyon (2020), which adapts TSE to non-probability and Big Data sources such as social media, administrative records, and AI-generated content. This dual foundation lets me reason about data quality consistently across traditional surveys and the alternative data streams that increasingly supplement them. The [methods atlas](methods.html) lays that foundation out interactively.
-
-I am especially interested in questions about measurement validity (how new tools affect what we are actually measuring) and in building reproducible, transparent analytic pipelines that make methodological decisions easy to audit.
-
-Most of what you'll find here is built in **R**, organized around the tidyverse, and rendered through **Quarto** and **Shiny**. I favor functional code, fully reproducible pipelines, and methods documentation that travels with the code.
-:::
-
-```{=html}
-<div class="skills-strip">
-  <div class="skills-inner">
-    <div class="skill-group">
-      <span class="skill-group-label">Languages &amp; Tools</span>
-      <div class="skill-group-items">
-        <span class="skill-pill">R</span><span class="skill-pill">Stan</span><span class="skill-pill">SQL</span>
-        <span class="skill-pill">Quarto</span><span class="skill-pill">Shiny</span><span class="skill-pill">Git</span>
-      </div>
-    </div>
-    <div class="skill-group">
-      <span class="skill-group-label">Survey Methods</span>
-      <div class="skill-group-items">
-        <span class="skill-pill">Total Survey Error</span><span class="skill-pill">Total Error Framework</span>
-        <span class="skill-pill">Complex Sampling</span><span class="skill-pill">PPS / Stratification</span>
-        <span class="skill-pill">Variance Estimation</span><span class="skill-pill">Questionnaire Design</span>
-      </div>
-    </div>
-    <div class="skill-group">
-      <span class="skill-group-label">Measurement &amp; Modeling</span>
-      <div class="skill-group-items">
-        <span class="skill-pill">Latent Class Analysis</span><span class="skill-pill">Multilevel Models</span>
-        <span class="skill-pill">Bayesian Inference</span><span class="skill-pill">Multiple Imputation</span>
-        <span class="skill-pill">Tree-Based ML</span><span class="skill-pill">NLP / LLM Integration</span>
+<section class="film" aria-label="Introduction">
+  <canvas id="film-canvas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="film-copy">
+      <span class="status fade-up"><span class="dot"></span>MS, Survey &amp; Data Science · UMD JPSM</span>
+      <h1 data-split>Kevin Linares, <span class="serif grad-text">survey methodologist</span> for the age of language models.</h1>
+      <p class="lead fade-up" style="--d: 450ms">I design <strong>probability samples</strong>, measure what can't be seen with <strong>latent variable models</strong>, and put <strong>machine learning and LLMs</strong> to work in survey research without losing sight of total survey error.</p>
+      <div class="cta fade-up" style="--d: 600ms">
+        <button class="btn-x primary" data-open-chat>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Ask my AI methodologist
+        </button>
+        <a class="btn-x" href="#work">See the work
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
       </div>
     </div>
   </div>
-</div>
+  <div class="scroll-cue" aria-hidden="true"></div>
+  <div class="film-hud">
+    <div class="wrap">
+      <p class="caption" aria-live="polite"></p>
+      <div style="display:flex;align-items:center"><div class="reel"></div><button class="film-btn" type="button"></button></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span class="item">Total Survey Error</span><span class="item">Probability Sampling</span><span class="item">Latent Class Analysis</span><span class="item">Multilevel Models</span><span class="item">Bayesian Inference</span><span class="item">LLM Imputation</span><span class="item">Retrieval-Augmented Generation</span><span class="item">Design-Based Variance</span><span class="item">Stance Detection</span><span class="item">R · Stan · Quarto · Shiny</span>
+  <span class="item">Total Survey Error</span><span class="item">Probability Sampling</span><span class="item">Latent Class Analysis</span><span class="item">Multilevel Models</span><span class="item">Bayesian Inference</span><span class="item">LLM Imputation</span><span class="item">Retrieval-Augmented Generation</span><span class="item">Design-Based Variance</span><span class="item">Stance Detection</span><span class="item">R · Stan · Quarto · Shiny</span>
+</div></div>
+
+<div class="wrap">
+  <div class="stats stagger" style="margin-top:4rem">
+    <div class="stat"><div class="num" data-count="14">0</div><div class="lbl">Projects in R, Stan &amp; Quarto</div></div>
+    <div class="stat"><div class="num" data-count="18">0</div><div class="lbl">Graduate SURV courses</div></div>
+    <div class="stat"><div class="num" data-count="3.96">0</div><div class="lbl">Cumulative GPA, JPSM</div></div>
+    <div class="stat"><div class="num" data-count="2">0</div><div class="lbl">Master's degrees: survey &amp; data science (UMD), psychology (Cal State LA)</div></div>
+  </div>
+
+  <section class="section" id="focus">
+    <div class="section-head">
+      <p class="kicker fade-up">What I do</p>
+      <h2 class="section-title" data-split>Four questions behind every dataset I touch.</h2>
+    </div>
+    <div class="pillars stagger">
+      <div class="pillar spot">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+        <h3>Are we measuring the right thing?</h3>
+        <p>Latent class and factor models, psychometrics, and the cognitive response process.</p>
+      </div>
+      <div class="pillar spot">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+        <h3>Who gets heard?</h3>
+        <p>Multi-stage, stratified and PPS designs that meet precision targets within budget.</p>
+      </div>
+      <div class="pillar spot">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/></svg></div>
+        <h3>Can found data and LLMs help?</h3>
+        <p>Social media, text and AI read through the Total Error Framework, not around it.</p>
+      </div>
+      <div class="pillar spot">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20h18M6 16l4-5 3 3 5-7"/></svg></div>
+        <h3>What does it actually say?</h3>
+        <p>Multilevel and Bayesian models, ML benchmarks, and visuals a decision-maker can use.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <div class="section-head">
+      <p class="kicker fade-up">Selected work</p>
+      <h2 class="section-title" data-split>Projects, built end to end and reproducible.</h2>
+      <p class="section-sub fade-up">Every card links to its repository: code, data pipeline and write-up together.</p>
+    </div>
 ```
 
-::: {#projects .rule-label}
-Projects
-:::
-
-::: {.projects}
 ::: {#featured}
 :::
+
+```{=html}
+    <div class="filters" role="toolbar" aria-label="Filter projects">
+      <button class="chip on" data-filter="all">All</button>
+      <button class="chip" data-filter="measurement">Measurement</button>
+      <button class="chip" data-filter="design">Sample design</button>
+      <button class="chip" data-filter="found">Found data &amp; LLMs</button>
+      <button class="chip" data-filter="modeling">Modeling &amp; ML</button>
+    </div>
+```
+
+::: {#all-projects}
 :::
 
-::: {.rule-label}
-Measurement & latent variables
-:::
+```{=html}
+  </section>
 
-::: {.projects}
-::: {#measurement}
-:::
-:::
+  <section class="section" id="toolbox">
+    <div class="section-head">
+      <p class="kicker fade-up">Toolbox</p>
+      <h2 class="section-title" data-split>Methods first, tools second.</h2>
+    </div>
+    <div class="toolbox stagger">
+      <div class="tool-group spot"><h3>Languages &amp; tools</h3><div class="pills">
+        <span class="pill">R</span><span class="pill">tidyverse</span><span class="pill">Stan</span><span class="pill">SQL</span><span class="pill">DuckDB</span><span class="pill">Quarto</span><span class="pill">Shiny</span><span class="pill">Git</span></div></div>
+      <div class="tool-group spot"><h3>Survey methods</h3><div class="pills">
+        <span class="pill">Total Survey Error</span><span class="pill">Total Error Framework</span><span class="pill">Complex sampling</span><span class="pill">PPS / stratification</span><span class="pill">Variance estimation</span><span class="pill">Questionnaire design</span></div></div>
+      <div class="tool-group spot"><h3>Measurement &amp; modeling</h3><div class="pills">
+        <span class="pill">Latent class analysis</span><span class="pill">CFA / IRT</span><span class="pill">Multilevel models</span><span class="pill">Bayesian inference</span><span class="pill">Multiple imputation</span><span class="pill">Tree-based ML</span><span class="pill">NLP / LLMs</span><span class="pill">RAG</span></div></div>
+    </div>
+  </section>
 
-::: {.rule-label}
-Sample design
-:::
+  <section class="section" id="about">
+    <div class="about-grid">
+      <div class="about-side">
+        <p class="kicker fade-up">About</p>
+        <p class="quote" data-split>I ask the right questions, and then I check the answers.</p>
+        <div class="creds stagger">
+          <div class="cred"><b>MS</b>Survey and Data Science, UMD JPSM &amp; Michigan SRC</div>
+          <div class="cred"><b>MA</b>Psychology, California State University, Los Angeles</div>
+          <div class="cred"><b>PG</b>Postgraduate work in Human Development, University of Illinois Urbana-Champaign</div>
+          <div class="cred"><b>TSE</b>Groves et al.; TEF, Amaya, Biemer &amp; Kinyon (2020)</div>
+        </div>
+      </div>
+      <div class="prose fade-up">
+```
 
-::: {.projects}
-::: {#design}
-:::
-:::
+I am a survey methodologist working at the intersection of measurement science, probability sampling, and applied data science. My research training comes through the **University of Maryland Joint Program in Survey Methodology (JPSM)** and the **University of Michigan Survey Research Center**, where I earned an **MS in Survey and Data Science**; I also hold an **MA in Psychology** from **California State University, Los Angeles**, and completed postgraduate work in **Human Development** at the **University of Illinois Urbana-Champaign**.
 
-::: {.rule-label}
-Found data & language models
-:::
+My work spans probability sample design, latent variable modeling, multilevel and Bayesian methods, and the responsible integration of machine learning and large language models into survey research workflows. My methodological foundation rests on the **Total Survey Error (TSE) framework** developed by Groves and colleagues, extended through the **Total Error Framework (TEF)** of Amaya, Biemer, and Kinyon (2020), which adapts TSE to non-probability and Big Data sources such as social media, administrative records, and AI-generated content. The [methods atlas](methods.html) lays that foundation out interactively.
 
-::: {.projects}
-::: {#found}
-:::
-:::
+I am especially interested in measurement validity (how new tools affect what we are actually measuring) and in building reproducible, transparent analytic pipelines that make methodological decisions easy to audit. Most of it is built in **R**, around the tidyverse, and rendered through **Quarto** and **Shiny**.
 
-::: {.rule-label}
-Modeling, ML & visualization
-:::
+```{=html}
+      </div>
+    </div>
+  </section>
 
-::: {.projects}
-::: {#modeling}
-:::
-:::
+  <section class="cta-band fade-up" id="ask">
+    <p class="kicker" style="justify-content:center">Ask me</p>
+    <h2>Talk to my <span class="serif grad-text">AI methodologist</span>.</h2>
+    <p>It answers survey methodology questions from the graduate coursework and open textbooks I indexed, and shows its sources.</p>
+    <div class="typing" data-lines='["How do I compute a design effect for a cluster sample?","Only 12% answered our web survey. Can I use it?","When should I use latent class analysis instead of k-means?","How do LLMs change measurement error?"]'></div>
+    <div class="cta">
+      <button class="btn-x primary" data-open-chat>Start a conversation</button>
+      <a class="btn-x" href="methods.html">Explore the methods atlas</a>
+    </div>
+  </section>
+</div>
+```

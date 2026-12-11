@@ -1,24 +1,54 @@
 ```{=html}
 <%
 const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const GROUPS = { measurement: "Measurement", design: "Sample design", found: "Found data & LLMs", modeling: "Modeling & ML" };
 const featured = items.length > 0 && items[0].group === "featured";
 %>
-<ul class="project-grid<%= featured ? ' featured' : '' %>">
+<% if (featured) { const item = items[0]; %>
+<article class="featured-card">
+  <div class="fc-inner">
+    <div>
+      <span class="badge-x">★ Featured · Psychometrics × LLM</span>
+      <h3><a href="<%= item.repo %>" target="_blank" rel="noopener"><%= esc(item.title) %></a></h3>
+      <p class="summary"><%= esc(item.summary) %></p>
+      <% if (item.detail) { %><p class="detail"><%= esc(item.detail) %></p><% } %>
+      <div class="tags"><% for (const t of (item.tags || [])) { %><span class="tag tag-<%= t.kind %>"><%= esc(t.label) %></span><% } %></div>
+      <p class="links">
+        <a href="<%= item.repo %>" target="_blank" rel="noopener">Repository ↗</a>
+        <% for (const l of (item.links || [])) { %><a href="<%= l.href %>" target="_blank" rel="noopener"><%= esc(l.text) %> ↗</a><% } %>
+      </p>
+    </div>
+    <div class="facts">
+      <% if (item.chart) { const c = item.chart; %>
+      <div class="kappa">
+        <div class="k-title"><%= esc(c.title) %></div>
+        <% for (const r of c.rows) { const w = Math.max(0, Math.min(100, (r.value - c.from) / (c.to - c.from) * 100)); %>
+        <div class="k-row"><span><%= esc(r.label) %></span><span class="k-bar"><i style="--w: <%= w.toFixed(1) %>%"></i></span><span class="k-val"><%= String(r.value).replace(/^0/, "") %></span></div>
+        <% } %>
+      </div>
+      <% } %>
+      <% for (const f of String(item.facts || "").split(/\s{2,}·\s{2,}/).filter(Boolean)) { %><div class="fact"><%= esc(f) %></div><% } %>
+    </div>
+  </div>
+</article>
+<% } else { %>
+<ul class="project-grid stagger">
 <% for (const item of items) { %>
-  <li class="project-card<%= featured ? ' featured' : '' %>">
-    <% if (featured) { %><span class="featured-badge">Featured · Psychometrics × LLM</span><% } %>
-    <h3 class="project-title"><a href="<%= item.repo %>" target="_blank" rel="noopener"><%= esc(item.title) %></a></h3>
-    <p class="project-summary"><%= esc(item.summary) %></p>
-    <% if (item.facts) { %><p class="project-facts"><%= esc(item.facts) %></p><% } %>
+  <li class="project-card spot" data-group="<%= item.group %>">
+    <span class="group-label"><%= esc(GROUPS[item.group] || item.group) %></span>
+    <h3><a href="<%= item.repo %>" target="_blank" rel="noopener"><%= esc(item.title) %></a></h3>
+    <p class="summary"><%= esc(item.summary) %></p>
+    <% if (item.facts) { %><p class="facts"><%= esc(item.facts) %></p><% } %>
     <% if (item.detail) { %>
     <details><summary>More</summary><p><%= esc(item.detail) %></p></details>
     <% } %>
     <% if (item.links) { %>
-    <p class="project-links"><% for (const l of item.links) { %><a href="<%= l.href %>" target="_blank" rel="noopener"><%= esc(l.text) %> ↗</a><% } %></p>
+    <p class="links"><% for (const l of item.links) { %><a href="<%= l.href %>" target="_blank" rel="noopener"><%= esc(l.text) %> ↗</a><% } %></p>
     <% } %>
-    <div class="project-tags"><% for (const t of (item.tags || [])) { %><span class="tag tag-<%= t.kind %>"><%= esc(t.label) %></span><% } %></div>
-    <span class="project-arrow" aria-hidden="true">↗</span>
+    <div class="tags"><% for (const t of (item.tags || [])) { %><span class="tag tag-<%= t.kind %>"><%= esc(t.label) %></span><% } %></div>
+    <span class="arrow" aria-hidden="true">↗</span>
   </li>
 <% } %>
 </ul>
+<% } %>
 ```
