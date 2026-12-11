@@ -1,15 +1,16 @@
 project:
   type: website
   output-dir: _site
-  # Render only the site pages. Everything under courses/ is pre-rendered
-  # (Quarto reference summaries, PDFs, R scripts) and is copied as-is.
+  # Render only the site pages. The course summaries under courses/ are
+  # pre-rendered HTML and are copied as-is. The readings (PDFs, scripts) stay in
+  # the repository only: nothing links to them, and they made the deploy ~500 MB.
   render:
     - index.qmd
     - coursework.qmd
     - methods.qmd
     - 404.qmd
   resources:
-    - courses/**
+    - courses/**/*.html
     - assets/favicon.svg
     - assets/site.js
     - assets/film.js
