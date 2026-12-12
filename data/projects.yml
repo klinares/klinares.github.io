@@ -79,8 +79,6 @@
 - group: measurement
   title: "DrSvyR svysegment: Respondent Types With Design-Based Intervals"
   repo: https://github.com/klinares/DrSvyR/tree/main/svysegment
-  image: assets/img/svysegment.jpg
-  image_alt: "svysegment's Segments page with the demonstration survey read and the interviewer chat on the right"
   summary: >-
     A Shiny tool that finds a small number of respondent types in a battery of survey
     questions with a weighted latent class model, and compares them across groups with
@@ -102,8 +100,6 @@
 - group: measurement
   title: "DrSvyR QuestionR: Expert Review and Item Writing for Questionnaires"
   repo: https://github.com/klinares/DrSvyR/tree/main/QuestionR
-  image: assets/img/questionr.jpg
-  image_alt: "QuestionR's Questions page with the cards for the job and the brief, and the interviewer chat"
   summary: >-
     A Shiny tool that puts a language model in the role of an expert reviewer and item
     writer, aimed at measurement error that comes from the questionnaire itself: wording,
@@ -241,8 +237,6 @@
 - group: found
   title: "DrSvyR SurvAI Expert: An AI Survey Methodologist"
   repo: https://github.com/klinares/DrSvyR/tree/main/SurvAI_Expert
-  image: assets/img/survai_expert.jpg
-  image_alt: "SurvAI Expert's formula search showing the Kish design effect due to weighting, with R examples from the library"
   summary: >-
     A retrieval-augmented Shiny assistant that answers survey-methodology questions
     only over indexed JPSM coursework and two open survey textbooks, citing its sources
@@ -261,8 +255,6 @@
 - group: modeling
   title: "DrSvyR chaRt: Publishable Charts From a Data File"
   repo: https://github.com/klinares/DrSvyR/tree/main/chaRt
-  image: assets/img/chart.jpg
-  image_alt: "chaRt's Charts page with summary statistics for an invented orders file and the chat flagging -99 as a possible missing code"
   summary: >-
     A Shiny tool that reads one data file, builds its data dictionary with the analyst,
     and draws charts that follow written visualization rules, changed in plain words and
