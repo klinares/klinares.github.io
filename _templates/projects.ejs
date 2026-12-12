@@ -37,6 +37,7 @@ const featured = items.length > 0 && items[0].group === "featured";
   <li class="project-card spot" data-group="<%= item.group %>">
     <span class="group-label"><%= esc(GROUPS[item.group] || item.group) %></span>
     <h3><a href="<%= item.repo %>" target="_blank" rel="noopener"><%= esc(item.title) %></a></h3>
+    <% if (item.image) { %><img class="shot" src="<%= item.image %>" alt="<%= esc(item.image_alt || item.title) %>" loading="lazy"><% } %>
     <p class="summary"><%= esc(item.summary) %></p>
     <% if (item.facts) { %><p class="facts"><%= esc(item.facts) %></p><% } %>
     <% if (item.detail) { %>

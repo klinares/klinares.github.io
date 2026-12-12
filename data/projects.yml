@@ -77,24 +77,49 @@
     - {label: "Quarto", kind: quarto}
 
 - group: measurement
-  title: "DrSvyR: A Survey Methodologist You Can Consult"
-  repo: https://github.com/klinares/DrSvyR
+  title: "DrSvyR svysegment: Respondent Types With Design-Based Intervals"
+  repo: https://github.com/klinares/DrSvyR/tree/main/svysegment
+  image: assets/img/svysegment.jpg
+  image_alt: "svysegment's Segments page with the demonstration survey read and the interviewer chat on the right"
   summary: >-
-    An R package and Shiny app that finds segments in a battery of survey questions,
-    with standard errors that respect the sampling design, an AI methodologist that
-    comments but cannot overrule, and a log of who decided what.
-  facts: "200 starts per candidate K  ·  analyst signs every decision  ·  SPSS / Stata in, report + data out"
+    A Shiny tool that finds a small number of respondent types in a battery of survey
+    questions with a weighted latent class model, and compares them across groups with
+    intervals built from the design the file records.
+  facts: "200 starts per candidate K  ·  analyst confirms every decision  ·  SPSS / Stata in, report + data out"
   detail: >-
-    Protocol is enforced in code (a single-PSU stratum halts the run; the
-    classification table is rebuilt inside every replicate), and the analyst enters the
-    number of classes before the model offers a view. Numbers are validated against the
-    WISE reference implementation. Delivers a self-contained report, the survey file
-    with segment membership, a re-runnable spec, and the decision log.
+    One of the four DrSvyR tools, which share one engine: a chat interviews the analyst
+    and fills the fields, R checks every value and computes every number, and nothing
+    that can change a result applies until the analyst presses Confirm. Protocol is
+    enforced in code (a single-PSU stratum halts the run; the classification table is
+    rebuilt inside every replicate), and the analyst picks the number of segments. A test
+    run on a public LAPOP survey reproduces two saved sets of results exactly.
   tags:
     - {label: "R / Shiny", kind: r}
     - {label: "Latent Class Analysis", kind: survey}
     - {label: "Design-Based SEs", kind: survey}
     - {label: "LLM Assistant", kind: ai}
+
+- group: measurement
+  title: "DrSvyR QuestionR: Expert Review and Item Writing for Questionnaires"
+  repo: https://github.com/klinares/DrSvyR/tree/main/QuestionR
+  image: assets/img/questionr.jpg
+  image_alt: "QuestionR's Questions page with the cards for the job and the brief, and the interviewer chat"
+  summary: >-
+    A Shiny tool that puts a language model in the role of an expert reviewer and item
+    writer, aimed at measurement error that comes from the questionnaire itself: wording,
+    response options and order.
+  facts: "evaluate or write  ·  1 to 10 items per run  ·  every prompt steered by written rules"
+  detail: >-
+    The analyst gives the brief (research question, population, country, mode) and
+    confirms what the model is told before Run. A review gives a bottom line and one row
+    per question (Fix, Consider, None found); written items show what the editor changed.
+    Every call is steered by text files grounded in survey methodology, and every result
+    is labelled an expert-review appraisal or a first draft. It is not a pretest.
+  tags:
+    - {label: "R / Shiny", kind: r}
+    - {label: "Questionnaire Design", kind: survey}
+    - {label: "Measurement Error", kind: survey}
+    - {label: "LLM Review", kind: ai}
 
 - group: measurement
   title: "UM-IHC Summer 2025: AI in Survey & Health Measurement"
@@ -214,8 +239,10 @@
     - {label: "Quarto", kind: quarto}
 
 - group: found
-  title: "RAG Time: An AI Survey Methodologist"
+  title: "DrSvyR SurvAI Expert: An AI Survey Methodologist"
   repo: https://github.com/klinares/DrSvyR/tree/main/SurvAI_Expert
+  image: assets/img/survai_expert.jpg
+  image_alt: "SurvAI Expert's formula search showing the Kish design effect due to weighting, with R examples from the library"
   summary: >-
     A retrieval-augmented Shiny assistant that answers survey-methodology questions
     only over indexed JPSM coursework and two open survey textbooks, citing its sources
@@ -230,6 +257,27 @@
     - {label: "R / Shiny", kind: r}
     - {label: "RAG", kind: ai}
     - {label: "DuckDB", kind: stat}
+
+- group: modeling
+  title: "DrSvyR chaRt: Publishable Charts From a Data File"
+  repo: https://github.com/klinares/DrSvyR/tree/main/chaRt
+  image: assets/img/chart.jpg
+  image_alt: "chaRt's Charts page with summary statistics for an invented orders file and the chat flagging -99 as a possible missing code"
+  summary: >-
+    A Shiny tool that reads one data file, builds its data dictionary with the analyst,
+    and draws charts that follow written visualization rules, changed in plain words and
+    exported as a dashboard page, a codebook and the R code that redraws every chart.
+  facts: "summary statistics with no model  ·  seven chart styles  ·  every number in a headline checked by R"
+  detail: >-
+    Before any chart, the analyst confirms which values mean missing (R flags codes
+    such as -99) and what one row is. The model proposes charts and drafts headlines; R
+    computes the data behind each chart and refuses a headline whose numbers it cannot
+    find there. No row of the file is sent to the model as text, and every chart
+    describes the file, not a population.
+  tags:
+    - {label: "R / Shiny", kind: r}
+    - {label: "Data Visualization", kind: stat}
+    - {label: "LLM Assistant", kind: ai}
 
 - group: found
   title: "Open-Source Data Analysis of Civilian Impact in Gaza"

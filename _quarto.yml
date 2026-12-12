@@ -15,6 +15,7 @@ project:
     - assets/site.js
     - assets/film.js
     - assets/methods.js
+    - assets/img/*.jpg
 
 website:
   title: "Kevin Linares"

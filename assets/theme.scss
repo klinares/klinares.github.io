@@ -360,6 +360,10 @@ html[data-theme="light"] .navbar .navbar-toggler-icon { filter: invert(1); }
     font-size: 1.1rem; line-height: 1.35; margin: 0; padding-right: 1.6rem; letter-spacing: -0.02em;
     a { color: var(--text); text-decoration: none; &::after { content: ""; position: absolute; inset: 0; } }
   }
+  .shot {
+    display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left;
+    border: 1px solid var(--line); border-radius: 10px;
+  }
   .summary { font-size: .9rem; color: var(--text-2); line-height: 1.6; margin: 0; }
   .facts {
     font-family: var(--mono); font-size: .72rem; color: var(--text-2); line-height: 1.55; margin: 0;
