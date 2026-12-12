@@ -272,8 +272,9 @@
     Before any chart, the analyst confirms which values mean missing (R flags codes
     such as -99) and what one row is. The model proposes charts and drafts headlines; R
     computes the data behind each chart and refuses a headline whose numbers it cannot
-    find there. No row of the file is sent to the model as text, and every chart
-    describes the file, not a population.
+    find there. The chat may quote only numbers the analyst typed or confirmed. No row
+    of the file is sent to the model as text, and every chart describes the file, not a
+    population.
   tags:
     - {label: "R / Shiny", kind: r}
     - {label: "Data Visualization", kind: stat}
