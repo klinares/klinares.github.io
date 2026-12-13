@@ -19,31 +19,11 @@ project:
 website:
   title: "Kevin Linares"
   site-url: https://klinares.github.io
-  description: "Kevin Linares: survey methodologist and data scientist. Probability sampling, measurement, and the responsible use of machine learning and language models in survey research."
+  description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistician and data scientist. Probability sampling, measurement, and the responsible use of machine learning and language models in survey research."
   favicon: assets/favicon.svg
   open-graph: true
   page-navigation: false
   search: false
-  navbar:
-    collapse-below: md
-    left:
-      - text: "Work"
-        href: index.qmd#work
-      - text: "Methods"
-        href: methods.qmd
-      - text: "Coursework"
-        href: coursework.qmd
-      - text: "Ask me"
-        href: index.qmd#ask
-    right:
-      - icon: github
-        href: https://github.com/klinares
-        aria-label: GitHub
-  page-footer:
-    center: >-
-      Kevin Linares · University of Maryland JPSM ·
-      University of Michigan Survey Research Center ·
-      [github.com/klinares](https://github.com/klinares)
 
 format:
   html:
@@ -56,4 +36,5 @@ format:
     smooth-scroll: true
     lang: en
     include-in-header: assets/head.html
+    include-before-body: assets/nav.html
     include-after-body: assets/scripts.html

@@ -1,18 +1,18 @@
 ---
-pagetitle: "Methods atlas · Kevin Linares"
-description: "An interactive atlas of survey error: the Total Survey Error framework (Groves and colleagues) and its extensions to found data, digital traces, metered data, Twitter, and AI silicon samples — the methodological foundation behind Kevin Linares' research portfolio."
+pagetitle: "Methods"
+description: "An interactive atlas of survey error: total survey error and its extensions to found data, social media, web tracking and AI-generated answers."
 ---
 
 ```{=html}
-<header class="page-hero">
-  <div class="wrap">
-    <p class="kicker fade-up">Methods atlas</p>
-    <h1 data-split>Methodological <span class="serif grad-text">foundation.</span></h1>
-    <p class="lead fade-up" style="--d: 400ms">Total Survey Error and its extensions: an interactive atlas of error across surveys, found data, digital traces and AI silicon samples. Pick a framework, then click any source of error.</p>
-    <div class="atlas-legend fade-up" style="--d: 550ms" aria-label="Color legend">
-      <span class="key"><span class="swatch rep"></span>Representation: the “who”</span>
-      <span class="key"><span class="swatch meas"></span>Measurement: the “what”</span>
-      <span class="key"><span class="swatch inf"></span>Estimation: the “inference”</span>
+<header class="page-head">
+  <div class="wrap fade">
+    <p class="eyebrow">Methods</p>
+    <h1>Every data source fails in its own way. This is the map I work from.</h1>
+    <p class="lead">Total survey error and its extensions to found data, social media, web tracking and AI-generated answers. Pick a framework, then click any source of error to see what it is, how to measure it and where it comes from.</p>
+    <div class="legend">
+      <span><i style="background:rgba(143,155,255,.15);border-color:#8f9bff"></i>Representation: who is in the data</span>
+      <span><i style="background:rgba(240,138,98,.15);border-color:#f08a62"></i>Measurement: what the data record</span>
+      <span><i style="background:rgba(192,138,230,.15);border-color:#c08ae6"></i>Estimation: what we infer</span>
     </div>
   </div>
 </header>
@@ -183,7 +183,7 @@ html[data-theme="light"] .atlas{
 .atlas .reflist li:last-child{border-bottom:0}
 .atlas .reflist li::before{content:"§";position:absolute;left:0;color:var(--ink-faint)}
 .atlas .empty{padding:2.8rem 1.4rem;text-align:center;color:var(--ink-faint)}
-.atlas .empty .mark{font-family:var(--serif);font-size:2.4rem;color:var(--line);line-height:1;margin-bottom:.6rem}
+.atlas .empty .mark{background:transparent;padding:0;font-family:var(--serif);font-size:2.4rem;color:var(--line);line-height:1;margin-bottom:.6rem}
 .atlas .empty p{margin:0;font-size:.85rem;line-height:1.5}
 .atlas .xwrap{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .atlas .xtable{width:100%;border-collapse:collapse;font-size:.82rem}
@@ -213,6 +213,14 @@ html[data-theme="light"] .atlas{
 .atlas .xtable{font-size:.76rem}
 .atlas .xtable th,.atlas .xtable td{padding:.6rem}}
 @media (max-width:600px){}
+
+  /* the atlas sits under the site nav (58px) and uses the one site font */
+  .atlas { --atlas-top:58px; }
+  .atlas .wrap { max-width:1120px; margin:0 auto !important; padding:0 2rem !important; }
+  .atlas .stage-head h2, .atlas .notes-head h3, .atlas .bigcard h3, .atlas .errcard .ename, .atlas .xtable .concept { font-size:18px !important; }
+  .legend { display:flex; gap:1.25rem; flex-wrap:wrap; margin-top:1.5rem; font-size:14px; color:var(--text-2); }
+  .legend span { display:flex; gap:.5rem; align-items:center; }
+  .legend i { width:12px; height:12px; border-radius:4px; border:1.5px solid; }
 </style>
 <div class="atlas">
 <nav class="frameworks" aria-label="Error frameworks">

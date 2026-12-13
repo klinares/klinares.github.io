@@ -1,17 +1,17 @@
 ---
-pagetitle: "Not found · Kevin Linares"
+pagetitle: "Not found"
 ---
 
 ```{=html}
 <section class="nf">
   <div class="wrap">
-    <p class="code fade-up">404 · NONRESPONSE</p>
-    <h1 data-split>This unit is <span class="serif grad-text">not on the frame.</span></h1>
-    <p class="fade-up" style="--d:400ms">The page you asked for was never sampled. Try one of these instead.</p>
-    <div class="cta fade-up" style="--d:600ms">
-      <a class="btn-x primary" href="/">Portfolio</a>
-      <a class="btn-x" href="/methods.html">Methods atlas</a>
-      <a class="btn-x" href="/coursework.html">Coursework</a>
+    <p class="code">404 · Nonresponse</p>
+    <h1>This page was never sampled.</h1>
+    <p>Try one of these instead.</p>
+    <div class="links">
+      <a class="btn" href="/">Home</a>
+      <a class="btn ghost" href="/methods.html">Methods</a>
+      <a class="btn ghost" href="/coursework.html">Coursework</a>
     </div>
   </div>
 </section>

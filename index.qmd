@@ -1,166 +1,468 @@
 ---
-pagetitle: "Kevin Linares · Survey Methodologist & Data Scientist"
-description: "Portfolio of Kevin Linares: probability sample design, latent variable measurement, and machine learning and language models in survey research."
-listing:
-  - id: featured
-    contents: data/projects.yml
-    template: _templates/projects.ejs
-    include: {group: featured}
-    sort: false
-  - id: all-projects
-    contents: data/projects.yml
-    template: _templates/projects.ejs
-    exclude: {group: featured}
-    sort: false
+pagetitle: "Survey Data Scientist"
+description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistician and data scientist. Sample design, measurement and the careful use of machine learning and language models in survey research."
 ---
 
 ```{=html}
+<style>
+  /* Dark slate, not black */
+  :root {
+    --bg:#1a2130; --bg-2:#202939; --surface:#252f41; --surface-2:#2d384c;
+    --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.17);
+    --text:#eef1f6; --text-2:#bcc4d3; --muted:#8b95a8;
+    --accent:#f08a62; --accent-2:#8f9bff; --accent-3:#4fd1c5;
+    --grad:linear-gradient(100deg,#f08a62 0%,#e7799a 55%,#a3acf5 100%);
+    --font:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  }
+  * { box-sizing:border-box; }
+  /* One family. Body 16px; every heading 18px; the name 30px. No italics. */
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 var(--font); font-style:normal; }
+  h1,h2,h3,h4 { font-family:var(--font); font-style:normal; margin:0; }
+  h2,h3 { font-size:18px; font-weight:600; line-height:1.35; }
+  a { color:inherit; }
+  button { font:inherit; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 2rem; }
+
+
+  /* Hero: copy left, the statistics film right */
+  .film { position:relative; min-height:calc(100vh - 58px); overflow:hidden; display:flex; align-items:center; }
+  .film canvas { position:absolute; inset:0; width:100%; height:100%; }
+  .film-copy { position:relative; max-width:34rem; padding:3rem 0 6.5rem; }
+  .film h1 { font-size:30px; font-weight:650; line-height:1.2; margin:0; }
+  .film h1.name { font-size:clamp(40px, 5.2vw, 58px); font-weight:700; line-height:1.08; letter-spacing:-0.025em; white-space:nowrap; }
+  .film h1.name .deg { font-size:.55em; font-weight:500; color:var(--text-2); letter-spacing:0; }
+  @media (max-width:520px) { .film h1.name { white-space:normal; } }
+  .who { font-size:15px; font-weight:600; color:var(--text-2); margin:0 0 1rem; letter-spacing:.02em; }
+  .who span { color:var(--accent); margin-left:.5rem; }
+  .film .role { display:block; font-size:18px; font-weight:500; color:var(--accent); margin-top:.35rem; letter-spacing:.01em; }
+  .intro { color:var(--text-2); margin:1.4rem 0 0; }
+  .intro b { color:var(--text); font-weight:600; }
+  .tabs { margin:1.6rem 0 0; padding:0; list-style:none; display:grid; gap:.55rem; }
+  .tabs li { display:grid; grid-template-columns:7.5rem 1fr; gap:.8rem; align-items:baseline; color:var(--text-2); font-size:15px; }
+  .tabs a { color:var(--text); font-weight:600; text-decoration:none; border-bottom:1px solid var(--line-2); justify-self:start; }
+  .tabs a:hover { color:var(--accent); border-color:var(--accent); }
+  .film-hud { position:absolute; left:0; right:0; bottom:1.5rem; }
+  .film-hud .wrap { display:flex; justify-content:space-between; align-items:flex-end; gap:1.5rem; }
+  .caption { font:13px/1.5 var(--font); color:var(--text-2); min-height:2.6em; max-width:30rem; margin:0; }
+  .caption .no { color:var(--accent); margin-right:.6rem; }
+  .caption .t { display:inline-block; transition:opacity .5s, transform .5s; }
+  .caption.swap .t { opacity:0; transform:translateY(6px); }
+  .caption .s { display:block; color:var(--muted); }
+  .reel { display:flex; gap:.35rem; align-items:center; }
+  .seg { width:38px; height:3px; border-radius:3px; background:var(--line-2); overflow:hidden; cursor:pointer; border:0; padding:0; }
+  .seg i { display:block; height:100%; width:0; background:var(--grad); }
+  .film-btn { margin-left:.5rem; width:28px; height:28px; border-radius:50%; border:1px solid var(--line-2); background:transparent;
+              color:var(--text-2); display:grid; place-items:center; cursor:pointer; }
+  .film-btn svg { width:12px; height:12px; }
+
+  /* Sections: generous space, one heading style */
+  .band { padding:6.5rem 0; }
+  .band.alt { background:var(--bg-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .head { display:flex; align-items:baseline; gap:1rem; margin-bottom:2.75rem; }
+  .head .num { font:13px var(--font); color:var(--accent); }
+  .head p { margin:0 0 0 auto; color:var(--muted); font-size:15px; }
+
+  /* Skills: four steps of the survey lifecycle, each with a small moving picture */
+  .flow { position:relative; display:grid; grid-template-columns:repeat(4,1fr); gap:1.25rem; }
+  .flow::before { content:""; position:absolute; left:6%; right:6%; top:68px; height:2px; background:var(--grad); opacity:.35; }
+  .step { position:relative; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1.2rem 1.2rem 1.3rem;
+          transition:transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s; }
+  .step:hover { transform:translateY(-4px); border-color:var(--line-2); }
+  .pic { height:96px; border-radius:12px; background:var(--bg); border:1px solid var(--line); display:grid; place-items:center; margin-bottom:1rem; }
+  .pic svg { width:150px; height:80px; overflow:visible; }
+  .step .q { color:var(--muted); font-size:14px; margin:.15rem 0 .85rem; }
+  .chips { display:flex; flex-wrap:wrap; gap:.4rem; }
+  .chips span { font-size:13px; color:var(--text); background:var(--surface-2); border-radius:999px; padding:.2rem .65rem; }
+  .thread { margin-top:1.5rem; text-align:center; font:13px var(--font); color:var(--muted); }
+  .thread b { color:var(--accent-3); font-weight:500; }
+
+  /* Flip cards */
+  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; }
+  .flip { perspective:1400px; }
+  .flip-in { display:grid; transition:transform .7s cubic-bezier(.2,.8,.2,1); transform-style:preserve-3d; height:100%; }
+  .flip.on .flip-in { transform:rotateY(180deg); }
+  .face { grid-area:1/1; backface-visibility:hidden; -webkit-backface-visibility:hidden; background:var(--surface);
+          border:1px solid var(--line); border-radius:16px; padding:1.4rem 1.4rem 1.2rem; display:flex; flex-direction:column; }
+  .back { transform:rotateY(180deg); background:var(--surface-2); }
+  .flip:hover .face { border-color:var(--line-2); }
+  .kind { font:12px var(--font); color:var(--accent-3); text-transform:uppercase; letter-spacing:.08em; margin-bottom:.6rem; }
+  .face h3 { margin-bottom:.8rem; }
+  .gap-l, .lab { font-size:13px; font-weight:600; color:var(--accent); text-transform:uppercase; letter-spacing:.07em; }
+  .face p { margin:.2rem 0 .9rem; color:var(--text-2); font-size:15px; }
+  .foot { margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:.75rem; padding-top:.4rem; }
+  .turn { border:1px solid var(--line-2); background:transparent; color:var(--text); border-radius:999px; padding:.35rem .85rem;
+          font-size:14px; cursor:pointer; transition:border-color .2s, color .2s; }
+  .turn:hover { border-color:var(--accent); color:var(--accent); }
+  .open { font-size:14px; font-weight:600; color:var(--accent); text-decoration:none; }
+  .open:hover { text-decoration:underline; }
+  .tags { display:flex; flex-wrap:wrap; gap:.35rem; }
+  .tags span { font-size:12px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:.1rem .55rem; }
+  .more-btn { display:block; margin:2rem auto 0; border:1px solid var(--line-2); background:transparent; color:var(--text);
+              border-radius:999px; padding:.6rem 1.3rem; cursor:pointer; }
+  .more-btn:hover { border-color:var(--accent); }
+  .cards.extra { margin-top:1.25rem; }
+  .cards.extra[hidden] { display:none; }
+
+  .pub { display:grid; grid-template-columns:5.5rem 1fr; gap:1.25rem; padding:1.1rem 0; border-top:1px solid var(--line); color:var(--text-2); }
+  .pub:first-of-type { border-top:0; }
+  .pub .yr { font:14px var(--font); color:var(--muted); padding-top:.15rem; }
+  .pub b { color:var(--text); font-weight:600; }
+  .pub a { color:var(--accent); }
+  .two { display:grid; grid-template-columns:1.4fr 1fr; gap:4rem; }
+  .edu div { padding:.85rem 0; border-top:1px solid var(--line); color:var(--text-2); }
+  .edu div:first-of-type { border-top:0; }
+  .edu b { display:block; color:var(--text); font-weight:600; }
+
+  .ask { text-align:center; }
+  .ask p { color:var(--text-2); max-width:32rem; margin:.75rem auto 1.5rem; }
+  .btn { display:inline-block; padding:.65rem 1.3rem; border-radius:999px; background:var(--text); color:var(--bg); border:0;
+         font-weight:600; cursor:pointer; text-decoration:none; transition:transform .2s; }
+  .btn:hover { transform:translateY(-2px); }
+  footer { border-top:1px solid var(--line); padding:1.75rem 0 3rem; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; justify-content:space-between; }
+
+  .fade { opacity:0; transform:translateY(18px); transition:opacity .9s, transform .9s cubic-bezier(.2,.8,.2,1); }
+  .fade.in { opacity:1; transform:none; }
+  @media (max-width:980px) { .flow, .cards { grid-template-columns:1fr 1fr; } .flow::before { display:none; } .two { grid-template-columns:1fr; gap:2.5rem; } .film canvas { opacity:.25; } }
+  @media (max-width:620px) { .flow, .cards { grid-template-columns:1fr; } .tabs li { grid-template-columns:1fr; gap:0; } }
+  @media (prefers-reduced-motion: reduce) { .fade { opacity:1; transform:none; transition:none; } .flip-in { transition:none; } svg animate, svg animateTransform { display:none; } }
+  .path { list-style:none; margin:1.8rem 0 0; padding:0 0 0 .4rem; position:relative; }
+  .path::before { content:""; position:absolute; left:calc(.4rem + 6px); top:10px; bottom:18px; width:2px; background:var(--grad);
+                  transform-origin:top; transform:scaleY(0); transition:transform 1.6s cubic-bezier(.2,.8,.2,1) .3s; }
+  .fade.in .path::before { transform:scaleY(1); }
+  .path li { position:relative; display:grid; grid-template-columns:14px 1fr; gap:1rem; padding:0 0 1.15rem;
+             opacity:0; transform:translateX(-8px); transition:opacity .7s, transform .7s; }
+  .fade.in .path li { opacity:1; transform:none; }
+  .fade.in .path li:nth-child(1) { transition-delay:.4s; } .fade.in .path li:nth-child(2) { transition-delay:.9s; } .fade.in .path li:nth-child(3) { transition-delay:1.4s; }
+  .path .dot { width:14px; height:14px; border-radius:50%; margin-top:5px; background:var(--bg); border:2px solid var(--accent); }
+  .path li:nth-child(2) .dot { border-color:#e7799a; } .path li:nth-child(3) .dot { border-color:var(--accent-2); }
+  .path b { display:block; font-weight:600; }
+  .path span { display:block; color:var(--text-2); font-size:15px; }
+  .path em { display:block; color:var(--muted); font-size:14px; margin-top:.15rem; max-width:31rem; }
+  .guide { border-bottom:1px solid var(--line); background:var(--bg-2); }
+  .guide .wrap { display:grid; grid-template-columns:repeat(4,1fr); }
+  .guide a { display:block; padding:1.1rem 1.2rem; text-decoration:none; border-left:1px solid var(--line); transition:background .2s; }
+  .guide a:last-child { border-right:1px solid var(--line); }
+  .guide a:hover { background:var(--surface); }
+  .guide a:hover b { color:var(--accent); }
+  .guide b { display:block; font-weight:600; }
+  .guide span { color:var(--muted); font-size:14px; }
+  @media (max-width:800px) { .guide .wrap { grid-template-columns:1fr 1fr; } }
+</style>
 <section class="film" aria-label="Introduction">
   <canvas id="film-canvas" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <div class="film-copy">
-      <span class="status fade-up"><span class="dot"></span>MS, Survey &amp; Data Science · UMD JPSM</span>
-      <h1 data-split>Kevin Linares, <span class="serif grad-text">survey methodologist</span> for the age of language models.</h1>
-      <p class="lead fade-up" style="--d: 450ms">I design <strong>probability samples</strong>, measure what can't be seen with <strong>latent variable models</strong>, and put <strong>machine learning and LLMs</strong> to work in survey research without losing sight of total survey error.</p>
-      <div class="cta fade-up" style="--d: 600ms">
-        <button class="btn-x primary" data-open-chat>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          Ask me about my work
-        </button>
-        <a class="btn-x" href="#work">See the work
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
-      </div>
+  <div class="wrap" style="width:100%">
+    <div class="film-copy fade">
+      <h1 class="name">Kevin Linares<span class="deg">, M.S., M.A.</span></h1>
+      <p class="intro">I grew up in Los Angeles and watched the 1992 riots reshape my neighborhood. That is where my question began: how do we measure what people think and feel before it turns into what they do? Each step of my training added a way to answer it.</p>
+      <ol class="path">
+        <li><span class="dot"></span><div><b>Behavioral scientist</b><span>Psychology, then doctoral study in human development and public health</span>
+          <em>Wrote survey questions from fieldwork in a virtual world. Showed that a gender gap on a child behavior questionnaire came from how adults answered, not from the children. Built a 10,000-respondent adolescent health database.</em></div></li>
+        <li><span class="dot"></span><div><b>Survey statistician</b><span>Sampling, weighting, small area estimation, total survey error</span>
+          <em>Designs that reach the people who are hardest to count, and estimates that say how sure they are.</em></div></li>
+        <li><span class="dot"></span><div><b>Data scientist</b><span>MS in Survey and Data Science</span>
+          <em>Bayesian and multilevel models, machine learning and language models, each tested against survey standards before it is trusted.</em></div></li>
+      </ol>
     </div>
   </div>
-  <div class="scroll-cue" aria-hidden="true"></div>
-  <div class="film-hud">
-    <div class="wrap">
-      <p class="caption" aria-live="polite"></p>
-      <div style="display:flex;align-items:center"><div class="reel"></div><button class="film-btn" type="button"></button></div>
+  <div class="film-hud"><div class="wrap">
+    <p class="caption" aria-live="polite"></p>
+    <div style="display:flex;align-items:center"><div class="reel"></div><button class="film-btn" type="button"></button></div>
+  </div></div>
+</section>
+
+<div class="guide"><div class="wrap">
+  <a href="#work"><b>Work</b><span>The gap each project closed</span></a>
+  <a href="/methods.html"><b>Methods</b><span>An atlas of survey error, surveys to AI</span></a>
+  <a href="/coursework.html"><b>Coursework</b><span>My graduate reference notes</span></a>
+  <a href="#" data-ask><b>Ask me</b><span>An AI version of me answers</span></a>
+</div></div>
+<section class="band alt">
+  <div class="wrap">
+    <div class="head fade"><span class="num">01</span><h2>What I bring</h2><p>From the question to the decision</p></div>
+    <div class="flow fade">
+
+      <div class="step">
+        <div class="pic"><svg viewBox="0 0 150 80" aria-hidden="true">
+          <!-- Design: a frame of units; strata bands; selected units light up -->
+          <rect x="2" y="2" width="146" height="24" rx="5" fill="rgba(143,155,255,.08)"/><rect x="2" y="28" width="146" height="24" rx="5" fill="rgba(79,209,197,.07)"/><rect x="2" y="54" width="146" height="24" rx="5" fill="rgba(240,138,98,.07)"/>
+          <g fill="#5d6779">
+            <circle cx="14" cy="14" r="3"/><circle cx="32" cy="14" r="3"/><circle cx="50" cy="14" r="3"/><circle cx="68" cy="14" r="3"/><circle cx="86" cy="14" r="3"/><circle cx="104" cy="14" r="3"/><circle cx="122" cy="14" r="3"/><circle cx="140" cy="14" r="3"/>
+            <circle cx="14" cy="40" r="3"/><circle cx="32" cy="40" r="3"/><circle cx="50" cy="40" r="3"/><circle cx="68" cy="40" r="3"/><circle cx="86" cy="40" r="3"/><circle cx="104" cy="40" r="3"/><circle cx="122" cy="40" r="3"/><circle cx="140" cy="40" r="3"/>
+            <circle cx="14" cy="66" r="3"/><circle cx="32" cy="66" r="3"/><circle cx="50" cy="66" r="3"/><circle cx="68" cy="66" r="3"/><circle cx="86" cy="66" r="3"/><circle cx="104" cy="66" r="3"/><circle cx="122" cy="66" r="3"/><circle cx="140" cy="66" r="3"/>
+          </g>
+          <g><circle cx="32" cy="14" r="4" fill="#8f9bff"><animate attributeName="opacity" values="0;1;1;0" dur="4s" repeatCount="indefinite"/></circle>
+             <circle cx="104" cy="14" r="4" fill="#8f9bff"><animate attributeName="opacity" values="0;1;1;0" dur="4s" begin=".3s" repeatCount="indefinite"/></circle>
+             <circle cx="50" cy="40" r="4" fill="#4fd1c5"><animate attributeName="opacity" values="0;1;1;0" dur="4s" begin=".6s" repeatCount="indefinite"/></circle>
+             <circle cx="122" cy="40" r="4" fill="#4fd1c5"><animate attributeName="opacity" values="0;1;1;0" dur="4s" begin=".9s" repeatCount="indefinite"/></circle>
+             <circle cx="14" cy="66" r="4" fill="#f08a62"><animate attributeName="opacity" values="0;1;1;0" dur="4s" begin="1.2s" repeatCount="indefinite"/></circle>
+             <circle cx="86" cy="66" r="4" fill="#f08a62"><animate attributeName="opacity" values="0;1;1;0" dur="4s" begin="1.5s" repeatCount="indefinite"/></circle></g>
+        </svg></div>
+        <h3>Design</h3><p class="q">Who gets heard</p>
+        <div class="chips"><span>Probability sampling</span><span>PPS &amp; stratification</span><span>Weighting &amp; calibration</span><span>MRP &amp; small areas</span></div>
+      </div>
+
+      <div class="step">
+        <div class="pic"><svg viewBox="0 0 150 80" aria-hidden="true">
+          <!-- Measure: a latent variable and its indicators -->
+          <circle cx="75" cy="18" r="14" fill="none" stroke="#4fd1c5" stroke-width="2"/>
+          <text x="75" y="23" text-anchor="middle" font-size="13" fill="#4fd1c5" font-family="Inter,sans-serif">η</text>
+          <g stroke="#bcc4d3" stroke-width="1.5" fill="none" stroke-dasharray="60" stroke-dashoffset="60">
+            <path d="M68 31 L28 58"><animate attributeName="stroke-dashoffset" values="60;0;0;60" dur="4s" repeatCount="indefinite"/></path>
+            <path d="M75 32 L75 58"><animate attributeName="stroke-dashoffset" values="60;0;0;60" dur="4s" begin=".25s" repeatCount="indefinite"/></path>
+            <path d="M82 31 L122 58"><animate attributeName="stroke-dashoffset" values="60;0;0;60" dur="4s" begin=".5s" repeatCount="indefinite"/></path>
+          </g>
+          <g fill="#2d384c" stroke="#8b95a8"><rect x="14" y="58" width="28" height="18" rx="3"/><rect x="61" y="58" width="28" height="18" rx="3"/><rect x="108" y="58" width="28" height="18" rx="3"/></g>
+          <g font-size="10" fill="#bcc4d3" text-anchor="middle" font-family="Inter,sans-serif"><text x="28" y="71">Q1</text><text x="75" y="71">Q2</text><text x="122" y="71">Q3</text></g>
+        </svg></div>
+        <h3>Measure</h3><p class="q">Are we asking the right thing</p>
+        <div class="chips"><span>Questionnaire design</span><span>Latent class</span><span>CFA / IRT</span><span>Measurement invariance</span></div>
+      </div>
+
+      <div class="step">
+        <div class="pic"><svg viewBox="0 0 150 80" aria-hidden="true">
+          <!-- Model: a wide prior sharpening into a posterior -->
+          <line x1="4" y1="74" x2="146" y2="74" stroke="#5d6779"/>
+          <path d="M4 74 C40 72 55 44 75 44 C95 44 110 72 146 74" fill="none" stroke="#8b95a8" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <path fill="rgba(240,138,98,.18)" stroke="#f08a62" stroke-width="2">
+            <animate attributeName="d" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1" keyTimes="0;.45;.8;1"
+              values="M4 74 C40 72 55 44 75 44 C95 44 110 72 146 74 Z;M4 74 C70 74 80 8 92 8 C104 8 114 74 146 74 Z;M4 74 C70 74 80 8 92 8 C104 8 114 74 146 74 Z;M4 74 C40 72 55 44 75 44 C95 44 110 72 146 74 Z"/>
+          </path>
+        </svg></div>
+        <h3>Model</h3><p class="q">What the data say</p>
+        <div class="chips"><span>Bayesian &amp; multilevel</span><span>Machine learning</span><span>NLP &amp; LLMs</span><span>Multiple imputation</span></div>
+      </div>
+
+      <div class="step">
+        <div class="pic"><svg viewBox="0 0 150 80" aria-hidden="true">
+          <!-- Deliver: estimates with their intervals -->
+          <line x1="4" y1="74" x2="146" y2="74" stroke="#5d6779"/>
+          <g fill="#8f9bff">
+            <rect x="18" width="22" rx="3" y="40" height="34"><animate attributeName="height" values="0;34;34;0" dur="4s" repeatCount="indefinite"/><animate attributeName="y" values="74;40;40;74" dur="4s" repeatCount="indefinite"/></rect>
+            <rect x="64" width="22" rx="3" y="22" height="52" fill="#4fd1c5"><animate attributeName="height" values="0;52;52;0" dur="4s" begin=".2s" repeatCount="indefinite"/><animate attributeName="y" values="74;22;22;74" dur="4s" begin=".2s" repeatCount="indefinite"/></rect>
+            <rect x="110" width="22" rx="3" y="32" height="42" fill="#f08a62"><animate attributeName="height" values="0;42;42;0" dur="4s" begin=".4s" repeatCount="indefinite"/><animate attributeName="y" values="74;32;32;74" dur="4s" begin=".4s" repeatCount="indefinite"/></rect>
+          </g>
+          <g stroke="#eef1f6" stroke-width="1.5"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.3;.4;.85;1" dur="4s" repeatCount="indefinite"/>
+            <path d="M29 30 V50 M25 30 H33 M25 50 H33"/><path d="M75 14 V30 M71 14 H79 M71 30 H79"/><path d="M121 20 V44 M117 20 H125 M117 44 H125"/></g>
+        </svg></div>
+        <h3>Deliver</h3><p class="q">What decision-makers can use</p>
+        <div class="chips"><span>R · Python · SQL</span><span>Cloud pipelines</span><span>Shiny tools</span><span>Uncertainty, explained</span></div>
+      </div>
+    </div>
+    <p class="thread fade">The thread through every step: <b>total survey error</b>, checked before anyone acts on a number.</p>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head fade"><span class="num">02</span><h2>Selected work</h2><p>Read the gap, then flip the card for how I closed it</p></div>
+
+    <div class="cards fade">
+      <!-- card -->
+      <div class="flip"><div class="flip-in">
+        <div class="face front">
+          <div class="kind">Measurement · AI</div>
+          <h3>Latent-to-Language</h3>
+          <div class="gap-l">The gap</div>
+          <p>Language models fill in missing survey answers as if questions were unrelated columns.</p>
+          <div class="foot"><div class="tags"><span>IRT</span><span>LLMs</span><span>Imputation</span></div><button class="turn" type="button">Flip ↻</button></div>
+        </div>
+        <div class="face back">
+          <div class="lab">How</div>
+          <p>Fed the psychometric model's results into the prompt, then tested two LLMs against two tree-based imputers on two Latin American surveys.</p>
+          <div class="lab">Impact</div>
+          <p>Every layer of psychometric context lowered error, most under heavy missingness. Manuscript in review at Social Science Computer Review.</p>
+          <div class="foot"><a class="open" href="https://github.com/klinares/Latent_to_Language/blob/main/manuscript/final_paper_linares.pdf">Read the paper →</a><button class="turn" type="button">↺</button></div>
+        </div>
+      </div></div>
+
+      <div class="flip"><div class="flip-in">
+        <div class="face front">
+          <div class="kind">Tools · AI</div>
+          <h3>DrSvyR</h3>
+          <div class="gap-l">The gap</div>
+          <p>AI assistants make survey decisions and produce numbers no one can trace.</p>
+          <div class="foot"><div class="tags"><span>Shiny</span><span>LCA</span><span>RAG</span></div><button class="turn" type="button">Flip ↻</button></div>
+        </div>
+        <div class="face back">
+          <div class="lab">How</div>
+          <p>Four tools on one engine: a chat interviews the analyst, R checks every value and computes every number, and nothing applies until the analyst confirms.</p>
+          <div class="lab">Impact</div>
+          <p>Segmentation, questionnaire review, a cited methods assistant and verified charts, with results that reproduce exactly.</p>
+          <div class="foot"><a class="open" href="https://github.com/klinares/DrSvyR">Open on GitHub →</a><button class="turn" type="button">↺</button></div>
+        </div>
+      </div></div>
+
+      <div class="flip"><div class="flip-in">
+        <div class="face front">
+          <div class="kind">Measurement · Design</div>
+          <h3>WISE</h3>
+          <div class="gap-l">The gap</div>
+          <p>Latent class and factor models ignore the survey design and understate uncertainty.</p>
+          <div class="foot"><div class="tags"><span>LCA</span><span>CFA</span><span>Replicates</span></div><button class="turn" type="button">Flip ↻</button></div>
+        </div>
+        <div class="face back">
+          <div class="lab">How</div>
+          <p>One jackknife replicate design produces every standard error, from the measurement model to the final domain estimates.</p>
+          <div class="lab">Impact</div>
+          <p>Shows, parameter by parameter, how far the default error was off. New statistics need no new variance code.</p>
+          <div class="foot"><a class="open" href="https://github.com/klinares/weighted_inference_survey_estimation">Open on GitHub →</a><button class="turn" type="button">↺</button></div>
+        </div>
+      </div></div>
+
+      <div class="flip"><div class="flip-in">
+        <div class="face front">
+          <div class="kind">Sample design</div>
+          <h3>Detroit transportation survey</h3>
+          <div class="gap-l">The gap</div>
+          <p>Four age groups needed equal-weight samples and interviewers needed even workloads, from one design.</p>
+          <div class="foot"><div class="tags"><span>PPS</span><span>Multi-stage</span></div><button class="turn" type="button">Flip ↻</button></div>
+        </div>
+        <div class="face back">
+          <div class="lab">How</div>
+          <p>A three-stage area sample on Census data, with a composite measure of size and a variance estimator suited to systematic selection.</p>
+          <div class="lab">Impact</div>
+          <p>Self-weighting samples in all four age groups (n = 1,000) and even workloads across 265 tracts.</p>
+          <div class="foot"><a class="open" href="https://github.com/klinares/eight-mile-sample">Open on GitHub →</a><button class="turn" type="button">↺</button></div>
+        </div>
+      </div></div>
+
+      <div class="flip"><div class="flip-in">
+        <div class="face front">
+          <div class="kind">Sample design</div>
+          <h3>Michigan teen health survey</h3>
+          <div class="gap-l">The gap</div>
+          <p>The state needed precise estimates on three outcomes within a $500K budget.</p>
+          <div class="foot"><div class="tags"><span>Stratification</span><span>DEFF</span></div><button class="turn" type="button">Flip ↻</button></div>
+        </div>
+        <div class="face back">
+          <div class="lab">How</div>
+          <p>A two-stage stratified school design, with cluster size set from pilot design effects and room for expected nonresponse.</p>
+          <div class="lab">Impact</div>
+          <p>CV ≤ 0.05 on all three outcomes, with 88 schools and about 4,700 students.</p>
+          <div class="foot"><a class="open" href="https://github.com/klinares/michigan-teen-survey-design">Open on GitHub →</a><button class="turn" type="button">↺</button></div>
+        </div>
+      </div></div>
+
+      <div class="flip"><div class="flip-in">
+        <div class="face front">
+          <div class="kind">Found data · AI</div>
+          <h3>DOGE Days on Reddit</h3>
+          <div class="gap-l">The gap</div>
+          <p>Opinion on federal job cuts moved faster than surveys, and social media data has unknown error.</p>
+          <div class="foot"><div class="tags"><span>NLP</span><span>LLMs</span><span>TEF</span></div><button class="turn" type="button">Flip ↻</button></div>
+        </div>
+        <div class="face back">
+          <div class="lab">How</div>
+          <p>Four raters hand-coded stance, then trained classifiers and zero-shot LLMs were compared on 13,000+ posts and comments.</p>
+          <div class="lab">Impact</div>
+          <p>A tested answer to when digital trace data can stand beside a probability survey, and how far LLM coding can be trusted.</p>
+          <div class="foot"><a class="open" href="https://github.com/klinares/DOGE_Days_R_Over">Open on GitHub →</a><button class="turn" type="button">↺</button></div>
+        </div>
+      </div></div>
+    </div>
+
+    <button class="more-btn" type="button" aria-expanded="false" data-more>Show 7 more projects</button>
+
+    <div class="cards extra" hidden>
+      <div class="flip"><div class="flip-in">
+        <div class="face front"><div class="kind">Found data · AI</div><h3>Hot Topic</h3><div class="gap-l">The gap</div>
+          <p>Large text collections are summarized without saying how sure we are.</p>
+          <div class="foot"><div class="tags"><span>STM</span><span>Stance</span></div><button class="turn" type="button">Flip ↻</button></div></div>
+        <div class="face back"><div class="lab">How</div><p>Topic models track each subject's share over time; a separate step codes stance, checked against hand coding.</p>
+          <div class="lab">Impact</div><p>Trends and stance with intervals, and a model that drafts labels but never decides the topics.</p>
+          <div class="foot"><a class="open" href="https://github.com/klinares/hot_topic">Open on GitHub →</a><button class="turn" type="button">↺</button></div></div>
+      </div></div>
+
+      <div class="flip"><div class="flip-in">
+        <div class="face front"><div class="kind">Measurement · AI</div><h3>AI in health measurement</h3><div class="gap-l">The gap</div>
+          <p>Language models are entering patient questionnaires with no account of how they bend the answers.</p>
+          <div class="foot"><div class="tags"><span>PROMs</span><span>TSE</span></div><button class="turn" type="button">Flip ↻</button></div></div>
+        <div class="face back"><div class="lab">How</div><p>Mapped each stage of answering a question onto measurement error to locate where an LLM can distort it.</p>
+          <div class="lab">Impact</div><p>Specific validity threats at each stage, and proof that survey theory already has the tools to test them.</p>
+          <div class="foot"><a class="open" href="https://github.com/klinares/UM-IHC_summer_2025">Open on GitHub →</a><button class="turn" type="button">↺</button></div></div>
+      </div></div>
+
+      <div class="flip"><div class="flip-in">
+        <div class="face front"><div class="kind">Machine learning · Health</div><h3>MMR vaccine dropout</h3><div class="gap-l">The gap</div>
+          <p>Programs need to know which children are likely to drop out of measles vaccination.</p>
+          <div class="foot"><div class="tags"><span>XGBoost</span><span>MICS</span></div><button class="turn" type="button">Flip ↻</button></div></div>
+        <div class="face back"><div class="lab">How</div><p>Five classifiers on UNICEF survey data enriched with provincial indicators, tuned with cross-validation.</p>
+          <div class="lab">Impact</div><p>A dropout risk profile for low-resource settings: population density and household traits lead.</p>
+          <div class="foot"><a class="open" href="https://github.com/klinares/MMR_dropout_XGBoost">Open on GitHub →</a><button class="turn" type="button">↺</button></div></div>
+      </div></div>
+
+      <div class="flip"><div class="flip-in">
+        <div class="face front"><div class="kind">Multilevel models</div><h3>Moneyball FC</h3><div class="gap-l">The gap</div>
+          <p>Players move between clubs, so their value can't be modeled one club at a time.</p>
+          <div class="foot"><div class="tags"><span>lme4</span><span>Crossed effects</span></div><button class="turn" type="button">Flip ↻</button></div></div>
+        <div class="face back"><div class="lab">How</div><p>A cross-classified model with players and clubs as crossed random effects, 2013 to 2024.</p>
+          <div class="lab">Impact</div><p>Value peaks near age 27; within-club playing time carries a 42% premium per SD.</p>
+          <div class="foot"><a class="open" href="https://github.com/klinares/Moneyball_FC">Open on GitHub →</a><button class="turn" type="button">↺</button></div></div>
+      </div></div>
+
+      <div class="flip"><div class="flip-in">
+        <div class="face front"><div class="kind">Pipeline</div><h3>Membership survey pipeline</h3><div class="gap-l">The gap</div>
+          <p>A membership club needed survey results it could host and reread without an analyst.</p>
+          <div class="foot"><div class="tags"><span>Quarto</span><span>Dashboard</span></div><button class="turn" type="button">Flip ↻</button></div></div>
+        <div class="face back"><div class="lab">How</div><p>One reproducible project: labelled SPSS in, cleaning and codebook, a Word briefing and a static dashboard out.</p>
+          <div class="lab">Impact</div><p>A full deliverable any static web host can serve, with no server to maintain.</p>
+          <div class="foot"><a class="open" href="https://github.com/klinares/ask-the-rotarians">Open on GitHub →</a><button class="turn" type="button">↺</button></div></div>
+      </div></div>
+
+      <div class="flip"><div class="flip-in">
+        <div class="face front"><div class="kind">Found data</div><h3>Civilian impact in Gaza</h3><div class="gap-l">The gap</div>
+          <p>No probability sample can reach the affected population.</p>
+          <div class="foot"><div class="tags"><span>Scraping</span><span>Coverage</span></div><button class="turn" type="button">Flip ↻</button></div></div>
+        <div class="face back"><div class="lab">How</div><p>Extracted an open incident archive record by record and built a frame from it.</p>
+          <div class="lab">Impact</div><p>Usable data where surveys can't go, with its coverage and reporting bias stated up front.</p>
+          <div class="foot"><a class="open" href="https://github.com/klinares/airwars_scraping_project">Open on GitHub →</a><button class="turn" type="button">↺</button></div></div>
+      </div></div>
+
+      <div class="flip"><div class="flip-in">
+        <div class="face front"><div class="kind">Visualization</div><h3>Dog Breed Explorer</h3><div class="gap-l">The gap</div>
+          <p>Breed data is easy to find and hard for a non-specialist to compare.</p>
+          <div class="foot"><div class="tags"><span>ggplot2</span><span>Dashboard</span></div><button class="turn" type="button">Flip ↻</button></div></div>
+        <div class="face back"><div class="lab">How</div><p>A dashboard of 391 breeds with small multiples and a side-by-side comparison tool.</p>
+          <div class="lab">Impact</div><p>Comparisons a general audience can make in seconds.</p>
+          <div class="foot"><a class="open" href="https://github.com/klinares/Who_let_the_dogs_stat">Open on GitHub →</a><button class="turn" type="button">↺</button></div></div>
+      </div></div>
     </div>
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="track">
-  <span class="item">Total Survey Error</span><span class="item">Probability Sampling</span><span class="item">Latent Class Analysis</span><span class="item">Multilevel Models</span><span class="item">Bayesian Inference</span><span class="item">LLM Imputation</span><span class="item">Retrieval-Augmented Generation</span><span class="item">Design-Based Variance</span><span class="item">Stance Detection</span><span class="item">R · Stan · Quarto · Shiny</span>
-  <span class="item">Total Survey Error</span><span class="item">Probability Sampling</span><span class="item">Latent Class Analysis</span><span class="item">Multilevel Models</span><span class="item">Bayesian Inference</span><span class="item">LLM Imputation</span><span class="item">Retrieval-Augmented Generation</span><span class="item">Design-Based Variance</span><span class="item">Stance Detection</span><span class="item">R · Stan · Quarto · Shiny</span>
-</div></div>
-
-<div class="wrap">
-  <div class="stats stagger" style="margin-top:4rem">
-    <div class="stat"><div class="num" data-count="14">0</div><div class="lbl">Projects in R, Stan &amp; Quarto</div></div>
-    <div class="stat"><div class="num" data-count="18">0</div><div class="lbl">Graduate SURV courses</div></div>
-    <div class="stat"><div class="num" data-count="3.96">0</div><div class="lbl">Cumulative GPA, JPSM</div></div>
-    <div class="stat"><div class="num" data-count="2">0</div><div class="lbl">Master's degrees: survey &amp; data science (UMD), psychology (Cal State LA)</div></div>
+<section class="band alt">
+  <div class="wrap two">
+    <div class="fade">
+      <div class="head"><span class="num">03</span><h2>Publications</h2></div>
+      <div class="pub"><span class="yr">In review</span><div>Linares, K. A. <b>Latent to Language: Psychometric context engineering for LLM-based imputation.</b> Social Science Computer Review. <a href="https://github.com/klinares/Latent_to_Language/blob/main/manuscript/final_paper_linares.pdf">Manuscript</a></div></div>
+      <div class="pub"><span class="yr">2018</span><div>Willimack, D. K., Linares, K. A., Kriz, B., &amp; Beck, J. L. <b>Experimenting with alternative question designs for "other, specify" product information in establishment surveys.</b> Federal Committee on Statistical Methodology Research and Policy Conference, Washington, DC.</div></div>
+      <div class="pub"><span class="yr">2015</span><div>Guan, S. S. A., Subrahmanyam, K., Linares, K. A., &amp; Cheng, R. <b>Beauty in the eye of the beholder? Attractiveness in a virtual world.</b> Cyberpsychology: Journal of Psychosocial Research on Cyberspace, 9(2). <a href="https://cyberpsychology.eu/article/view/4337">Article</a></div></div>
+      <div class="pub"><span class="yr">2013</span><div>Linares, K. A., Subrahmanyam, K., Cheng, R., &amp; Guan, S. A. <b>A second life within Second Life: Are virtual world users creating new selves and new lives?</b> In R. Z. Zheng (Ed.), Evolving Psychological and Educational Perspectives on Cyber Behavior. IGI Global. <a href="https://doi.org/10.4018/978-1-4666-1858-9.ch013">DOI</a></div></div>
+      <div class="pub"><span class="yr">2011</span><div>Linares, K. A., Subrahmanyam, K., Cheng, R., &amp; Guan, S. A. <b>A second life within Second Life: Are virtual world users creating new selves and new lives?</b> International Journal of Cyber Behavior, Psychology and Learning, 1(3). <a href="https://doi.org/10.4018/ijcbpl.2011070104">DOI</a></div></div>
+    </div>
+    <div class="fade edu">
+      <div class="head"><span class="num">04</span><h2>Education</h2></div>
+      <div><b>MS, Survey and Data Science</b>University of Maryland JPSM, with the University of Michigan Survey Research Center</div>
+      <div><b>MA, Psychology</b>California State University, Los Angeles</div>
+      <div><b>Postgraduate study, Human Development</b>University of Illinois Urbana-Champaign</div>
+    </div>
   </div>
+</section>
 
-  <section class="section" id="about">
-    <div class="about-grid">
-      <div class="about-side">
-        <p class="kicker fade-up">About</p>
-        <p class="quote" data-split>I ask the right questions, and then I check the answers.</p>
-        <div class="creds stagger">
-          <div class="cred"><b>MS</b>Survey and Data Science, UMD JPSM &amp; Michigan SRC</div>
-          <div class="cred"><b>MA</b>Psychology, California State University, Los Angeles</div>
-          <div class="cred"><b>PG</b>Postgraduate work in Human Development, University of Illinois Urbana-Champaign</div>
-          <div class="cred"><b>TSE</b>Groves et al.; TEF, Amaya, Biemer &amp; Kinyon (2020)</div>
-        </div>
-      </div>
-      <div class="prose fade-up">
-```
+<section class="band ask" id="ask">
+  <div class="wrap fade">
+    <h2>Have a question about the work?</h2>
+    <p>An AI version of me answers from what's on this site. It's an AI, so it can be wrong.</p>
+    <button class="btn" type="button" data-ask>Start a conversation</button>
+  </div>
+</section>
 
-I am a survey methodologist working at the intersection of measurement science, probability sampling, and applied data science. My research training comes through the **University of Maryland Joint Program in Survey Methodology (JPSM)** and the **University of Michigan Survey Research Center**, where I earned an **MS in Survey and Data Science**; I also hold an **MA in Psychology** from **California State University, Los Angeles**, and completed postgraduate work in **Human Development** at the **University of Illinois Urbana-Champaign**.
-
-My work spans probability sample design, latent variable modeling, multilevel and Bayesian methods, and the responsible integration of machine learning and large language models into survey research workflows. My methodological foundation rests on the **Total Survey Error (TSE) framework** developed by Groves and colleagues, extended through the **Total Error Framework (TEF)** of Amaya, Biemer, and Kinyon (2020), which adapts TSE to non-probability and Big Data sources such as social media, administrative records, and AI-generated content. The [methods atlas](methods.html) lays that foundation out interactively.
-
-I am especially interested in measurement validity (how new tools affect what we are actually measuring) and in building reproducible, transparent analytic pipelines that make methodological decisions easy to audit. Most of it is built in **R**, around the tidyverse, and rendered through **Quarto** and **Shiny**.
-
-```{=html}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="focus">
-    <div class="section-head">
-      <p class="kicker fade-up">What I do</p>
-      <h2 class="section-title" data-split>Four questions behind every dataset I touch.</h2>
-    </div>
-    <div class="pillars stagger">
-      <div class="pillar spot">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
-        <h3>Are we measuring the right thing?</h3>
-        <p>Latent class and factor models, psychometrics, and the cognitive response process.</p>
-      </div>
-      <div class="pillar spot">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
-        <h3>Who gets heard?</h3>
-        <p>Multi-stage, stratified and PPS designs that meet precision targets within budget.</p>
-      </div>
-      <div class="pillar spot">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/></svg></div>
-        <h3>Can found data and LLMs help?</h3>
-        <p>Social media, text and AI read through the Total Error Framework, not around it.</p>
-      </div>
-      <div class="pillar spot">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20h18M6 16l4-5 3 3 5-7"/></svg></div>
-        <h3>What does it actually say?</h3>
-        <p>Multilevel and Bayesian models, ML benchmarks, and visuals a decision-maker can use.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="work">
-    <div class="section-head">
-      <p class="kicker fade-up">Selected work</p>
-      <h2 class="section-title" data-split>Projects, built end to end and reproducible.</h2>
-      <p class="section-sub fade-up">Every card links to its repository: code, data pipeline and write-up together.</p>
-    </div>
-```
-
-::: {#featured}
-:::
-
-```{=html}
-    <div class="filters" role="toolbar" aria-label="Filter projects">
-      <button class="chip on" data-filter="all">All</button>
-      <button class="chip" data-filter="measurement">Measurement</button>
-      <button class="chip" data-filter="design">Sample design</button>
-      <button class="chip" data-filter="found">Found data &amp; LLMs</button>
-      <button class="chip" data-filter="modeling">Modeling &amp; ML</button>
-    </div>
-```
-
-::: {#all-projects}
-:::
-
-```{=html}
-  </section>
-
-  <section class="section" id="toolbox">
-    <div class="section-head">
-      <p class="kicker fade-up">Toolbox</p>
-      <h2 class="section-title" data-split>Methods first, tools second.</h2>
-    </div>
-    <div class="toolbox stagger">
-      <div class="tool-group spot"><h3>Languages &amp; tools</h3><div class="pills">
-        <span class="pill">R</span><span class="pill">tidyverse</span><span class="pill">Stan</span><span class="pill">SQL</span><span class="pill">DuckDB</span><span class="pill">Quarto</span><span class="pill">Shiny</span><span class="pill">Git</span></div></div>
-      <div class="tool-group spot"><h3>Survey methods</h3><div class="pills">
-        <span class="pill">Total Survey Error</span><span class="pill">Total Error Framework</span><span class="pill">Complex sampling</span><span class="pill">PPS / stratification</span><span class="pill">Variance estimation</span><span class="pill">Questionnaire design</span></div></div>
-      <div class="tool-group spot"><h3>Measurement &amp; modeling</h3><div class="pills">
-        <span class="pill">Latent class analysis</span><span class="pill">CFA / IRT</span><span class="pill">Multilevel models</span><span class="pill">Bayesian inference</span><span class="pill">Multiple imputation</span><span class="pill">Tree-based ML</span><span class="pill">NLP / LLMs</span><span class="pill">RAG</span></div></div>
-    </div>
-  </section>
-
-
-  <section class="cta-band fade-up" id="ask">
-    <p class="kicker" style="justify-content:center">Ask me</p>
-    <h2>Ask me <span class="serif grad-text">about my work</span>.</h2>
-    <p>An AI version of me answers questions about my projects, methods and training, in my voice, from what's on this site. It's an AI, so it can be wrong.</p>
-    <div class="typing" data-lines='["What is Latent-to-Language about?","How did you design the Detroit transportation sample?","Why does total survey error matter for LLM data?","What did you study at JPSM?"]'></div>
-    <div class="cta">
-      <button class="btn-x primary" data-open-chat>Start a conversation</button>
-      <a class="btn-x" href="methods.html">Explore the methods atlas</a>
-    </div>
-  </section>
-</div>
+<script>
+  document.querySelectorAll(".turn").forEach(b => b.addEventListener("click", () => b.closest(".flip").classList.toggle("on")));
+  const more = document.querySelector("[data-more]"), extra = document.querySelector(".cards.extra");
+  more.addEventListener("click", () => { extra.hidden = !extra.hidden; more.setAttribute("aria-expanded", !extra.hidden);
+    more.textContent = extra.hidden ? "Show 7 more projects" : "Show fewer"; });
+</script>
 ```

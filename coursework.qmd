@@ -1,87 +1,74 @@
 ---
-pagetitle: "Coursework · Kevin Linares · UMD JPSM"
-description: "Graduate coursework and per-course reference summaries for Kevin Linares' MS in Survey and Data Science at the University of Maryland Joint Program in Survey Methodology."
-listing:
-  - id: fall-2024
-    contents: data/courses.yml
-    template: _templates/courses.ejs
-    include: {semester: "Fall 2024"}
-    sort: false
-  - id: spring-2025
-    contents: data/courses.yml
-    template: _templates/courses.ejs
-    include: {semester: "Spring 2025"}
-    sort: false
-  - id: fall-2025
-    contents: data/courses.yml
-    template: _templates/courses.ejs
-    include: {semester: "Fall 2025"}
-    sort: false
-  - id: spring-2026
-    contents: data/courses.yml
-    template: _templates/courses.ejs
-    include: {semester: "Spring 2026"}
-    sort: false
+pagetitle: "Coursework"
+description: "Reference notes from graduate survey methodology at the University of Maryland and the University of Michigan, grouped by design, measurement, modeling and delivery."
 ---
 
 ```{=html}
-<header class="page-hero">
-  <div class="wrap">
-    <p class="kicker fade-up">Coursework · UMD Joint Program in Survey Methodology</p>
-    <h1 data-split>The training <span class="serif grad-text">behind the work.</span></h1>
-    <p class="lead fade-up" style="--d: 500ms">Four semesters: a probability-sampling core, a three-term statistics and machine-learning sequence, the cognitive foundations of measurement, two semesters of Total Survey Error, and applied work in visualization, computing and consulting. Each course links to a reference summary and its syllabus.</p>
+<style>
+  .group { padding:2.5rem 0; border-top:1px solid var(--line); }
+  .ghead { display:flex; gap:1rem; align-items:baseline; margin-bottom:1.4rem; }
+  .ghead .num { font-size:13px; color:var(--accent); }
+  .ghead p { margin:.2rem 0 0; color:var(--muted); font-size:15px; }
+  .courses { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+  a.course { display:flex; flex-direction:column; gap:.35rem; text-decoration:none; background:var(--surface); border:1px solid var(--line);
+             border-radius:14px; padding:1.1rem 1.2rem; transition:transform .3s cubic-bezier(.2,.8,.2,1), border-color .3s; }
+  a.course:hover { transform:translateY(-3px); border-color:var(--accent); }
+  a.course h3 { font-size:16px; font-weight:600; }
+  .code { font-size:13px; color:var(--accent-3); }
+  .go { margin-top:auto; padding-top:.4rem; font-size:14px; color:var(--muted); }
+  a.course:hover .go { color:var(--accent); }
+  .program { color:var(--text-2); padding:2.5rem 0 4rem; border-top:1px solid var(--line); margin:0; }
+  .program a { color:var(--accent); }
+  @media (max-width:900px) { .courses { grid-template-columns:1fr 1fr; } }
+  @media (max-width:600px) { .courses { grid-template-columns:1fr; } }
+</style>
+<header class="page-head">
+  <div class="wrap fade">
+    <p class="eyebrow">Coursework</p>
+    <h1>The reference notes I built, and still use.</h1>
+    <p class="lead">Graduate survey methodology at the University of Maryland and the University of Michigan, grouped by the same four steps as my work. Each card opens my notes for that course: the key ideas, formulas and R code in one place.</p>
   </div>
 </header>
 
-<div class="wrap">
-<div class="cw-layout">
-  <div class="cw-side">
-    <div class="cw-stat fade-up"><div class="num" data-count="3.96">0</div><div class="lbl">Cumulative GPA</div></div>
-    <div class="cw-stat fade-up" style="--d:120ms"><div class="num" data-count="18">0</div><div class="lbl">SURV courses</div></div>
-    <nav class="cw-nav" aria-label="Semesters">
-      <a href="#sem-fall-2024">Fall 2024</a>
-      <a href="#sem-spring-2025">Spring 2025</a>
-      <a href="#sem-fall-2025">Fall 2025</a>
-      <a href="#sem-spring-2026">Spring 2026</a>
-    </nav>
-  </div>
-  <div>
-```
-
-::: {#sem-fall-2024 .semester}
-<h2 class="semester-name">Fall 2024</h2>
-::: {#fall-2024}
-:::
-:::
-
-::: {#sem-spring-2025 .semester}
-<h2 class="semester-name">Spring 2025</h2>
-::: {#spring-2025}
-:::
-:::
-
-::: {#sem-fall-2025 .semester}
-<h2 class="semester-name">Fall 2025</h2>
-::: {#fall-2025}
-:::
-:::
-
-::: {#sem-spring-2026 .semester}
-<h2 class="semester-name">Spring 2026</h2>
-::: {#spring-2026}
-:::
-:::
-
-::: {.program-block .fade-up}
-[Program]{.program-label}
-
-<h3 class="program-title">MS, Survey and Data Science</h3>
-
-Joint Program in Survey Methodology, University of Maryland, in partnership with the Program in Survey and Data Science at the University of Michigan Survey Research Center. Program details and course catalog at [jpsm.umd.edu](https://jpsm.umd.edu/). Syllabi and reference summaries are in this site's [courses folder on GitHub](https://github.com/klinares/klinares.github.io/tree/main/courses).
-:::
-
-```{=html}
-  </div>
-</div>
-</div>
+<main class="wrap">
+  <section class="group fade">
+    <div class="ghead"><span class="num">01</span><div><h2>Design</h2><p>Who gets heard. Sampling, study design and the analysis of complex samples.</p></div></div>
+    <div class="courses">
+        <a class="course" href="courses/sampling_1_SURV626/SURV626_reference.html"><span class="code">SURV 626</span><h3>Sampling I</h3><span class="go">Notes →</span></a>
+        <a class="course" href="courses/applied_sampling_SURV625/SURV625_reference.html"><span class="code">SURV 625</span><h3>Applied Sampling</h3><span class="go">Notes →</span></a>
+        <a class="course" href="courses/PracTools_SURV745/SURV745_reference.html"><span class="code">SURV 745</span><h3>Practical Tools for Study Design and Inference</h3><span class="go">Notes →</span></a>
+        <a class="course" href="courses/design_seminar_SURV670/SURV670_reference.html"><span class="code">SURV 772</span><h3>Survey Design Seminar</h3><span class="go">Notes →</span></a>
+        <a class="course" href="courses/complex_sample_data_SURV701/SURV701_reference.html"><span class="code">SURV 701</span><h3>Analysis of Complex Sample Survey Data</h3><span class="go">Notes →</span></a>
+    </div>
+  </section>
+  <section class="group fade">
+    <div class="ghead"><span class="num">02</span><div><h2>Measure</h2><p>Are we asking the right thing. How data are collected, how people answer, and where error enters.</p></div></div>
+    <div class="courses">
+        <a class="course" href="courses/fund_data_coll_1_SURV621/SURV621_reference.html"><span class="code">SURV 621</span><h3>Fundamentals of Data Collection I</h3><span class="go">Notes →</span></a>
+        <a class="course" href="courses/Fund_data_collection_SURV622/SURV622_reference.html"><span class="code">SURV 622</span><h3>Fundamentals of Data Collection II</h3><span class="go">Notes →</span></a>
+        <a class="course" href="courses/cog_comm_surv_measurement_SURV632/SURV632_reference.html"><span class="code">SURV 632</span><h3>Cognition, Communication, and Survey Measurement</h3><span class="go">Notes →</span></a>
+        <a class="course" href="courses/total_survey_error_SURV720/SURV720_reference.html"><span class="code">SURV 720</span><h3>Total Survey Error and Data Quality I</h3><span class="go">Notes →</span></a>
+        <a class="course" href="courses/total_survey_error_II_SURV721/SURV721_reference.html"><span class="code">SURV 721</span><h3>Total Survey Error and Data Quality II</h3><span class="go">Notes →</span></a>
+    </div>
+  </section>
+  <section class="group fade">
+    <div class="ghead"><span class="num">03</span><div><h2>Model</h2><p>What the data say. Statistical inference, modeling and machine learning.</p></div></div>
+    <div class="courses">
+        <a class="course" href="courses/Fund_Infe_SURV740/SURV740_reference.html"><span class="code">SURV 740</span><h3>Fundamentals of Inference</h3><span class="go">Notes →</span></a>
+        <a class="course" href="courses/stat_mod_ML_1_SURV615/SURV615_reference.html"><span class="code">SURV 615</span><h3>Statistical Methods and Machine Learning I</h3><span class="go">Notes →</span></a>
+        <a class="course" href="courses/stat_mod_ML_2_SURV616/SURV616_reference.html"><span class="code">SURV 616</span><h3>Statistical Methods and Machine Learning II</h3><span class="go">Notes →</span></a>
+        <a class="course" href="courses/applications_stats_modeling_SURV617/SURV617_reference.html"><span class="code">SURV 617</span><h3>Applications of Statistical Modeling</h3><span class="go">Notes →</span></a>
+        <a class="course" href="courses/ML_social_science_SURV613/SURV613_reference.html"><span class="code">SURV 613</span><h3>Machine Learning for Social Science</h3><span class="go">Notes →</span></a>
+        <a class="course" href="courses/intro_ML_big_data_SURV751/SURV751_reference.html"><span class="code">SURV 751</span><h3>Introduction to Machine Learning and Big Data</h3><span class="go">Notes →</span></a>
+    </div>
+  </section>
+  <section class="group fade">
+    <div class="ghead"><span class="num">04</span><div><h2>Deliver</h2><p>What decision-makers can use. Computing, data handling and visualization.</p></div></div>
+    <div class="courses">
+        <a class="course" href="courses/fund_comp_data_display_SURV727/SURV727_reference.html"><span class="code">SURV 727</span><h3>Fundamentals of Computing and Data Display</h3><span class="go">Notes →</span></a>
+        <a class="course" href="courses/Data_visualization_SURV752/SURV752_reference.html"><span class="code">SURV 752</span><h3>Introduction to Data Visualization</h3><span class="go">Notes →</span></a>
+    </div>
+  </section>
+  <p class="program fade">MS in Survey and Data Science, Joint Program in Survey Methodology, University of Maryland, with the University of Michigan Survey Research Center. Syllabi are in the site's <a href="https://github.com/klinares/klinares.github.io/tree/main/courses">courses folder on GitHub</a>.</p>
+</main>
 ```
