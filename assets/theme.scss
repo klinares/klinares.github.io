@@ -56,7 +56,6 @@ button { font:inherit; }
 .band { padding:6rem 0; }
 .band.alt { background:var(--bg-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
 .head { display:flex; align-items:baseline; gap:1rem; margin-bottom:2.5rem; }
-.head .num { font-size:13px; color:var(--accent); }
 .head p { margin:0 0 0 auto; color:var(--muted); font-size:15px; }
 
 .btn { display:inline-block; padding:.65rem 1.3rem; border-radius:999px; background:var(--text); color:var(--bg); border:0;

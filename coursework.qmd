@@ -7,7 +7,6 @@ description: "Reference notes from graduate survey methodology at the University
 <style>
   .group { padding:2.5rem 0; border-top:1px solid var(--line); }
   .ghead { display:flex; gap:1rem; align-items:baseline; margin-bottom:1.4rem; }
-  .ghead .num { font-size:13px; color:var(--accent); }
   .ghead p { margin:.2rem 0 0; color:var(--muted); font-size:15px; }
   .courses { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
   a.course { display:flex; flex-direction:column; gap:.35rem; text-decoration:none; background:var(--surface); border:1px solid var(--line);
@@ -32,7 +31,7 @@ description: "Reference notes from graduate survey methodology at the University
 
 <main class="wrap">
   <section class="group fade">
-    <div class="ghead"><span class="num">01</span><div><h2>Design</h2><p>Who gets heard. Sampling, study design and the analysis of complex samples.</p></div></div>
+    <div class="ghead"><div><h2>Design</h2><p>Who gets heard. Sampling, study design and the analysis of complex samples.</p></div></div>
     <div class="courses">
         <a class="course" href="courses/sampling_1_SURV626/SURV626_reference.html"><span class="code">SURV 626</span><h3>Sampling I</h3><span class="go">Notes →</span></a>
         <a class="course" href="courses/applied_sampling_SURV625/SURV625_reference.html"><span class="code">SURV 625</span><h3>Applied Sampling</h3><span class="go">Notes →</span></a>
@@ -42,7 +41,7 @@ description: "Reference notes from graduate survey methodology at the University
     </div>
   </section>
   <section class="group fade">
-    <div class="ghead"><span class="num">02</span><div><h2>Measure</h2><p>Are we asking the right thing. How data are collected, how people answer, and where error enters.</p></div></div>
+    <div class="ghead"><div><h2>Measure</h2><p>Are we asking the right thing. How data are collected, how people answer, and where error enters.</p></div></div>
     <div class="courses">
         <a class="course" href="courses/fund_data_coll_1_SURV621/SURV621_reference.html"><span class="code">SURV 621</span><h3>Fundamentals of Data Collection I</h3><span class="go">Notes →</span></a>
         <a class="course" href="courses/Fund_data_collection_SURV622/SURV622_reference.html"><span class="code">SURV 622</span><h3>Fundamentals of Data Collection II</h3><span class="go">Notes →</span></a>
@@ -52,7 +51,7 @@ description: "Reference notes from graduate survey methodology at the University
     </div>
   </section>
   <section class="group fade">
-    <div class="ghead"><span class="num">03</span><div><h2>Model</h2><p>What the data say. Statistical inference, modeling and machine learning.</p></div></div>
+    <div class="ghead"><div><h2>Model</h2><p>What the data say. Statistical inference, modeling and machine learning.</p></div></div>
     <div class="courses">
         <a class="course" href="courses/Fund_Infe_SURV740/SURV740_reference.html"><span class="code">SURV 740</span><h3>Fundamentals of Inference</h3><span class="go">Notes →</span></a>
         <a class="course" href="courses/stat_mod_ML_1_SURV615/SURV615_reference.html"><span class="code">SURV 615</span><h3>Statistical Methods and Machine Learning I</h3><span class="go">Notes →</span></a>
@@ -63,7 +62,7 @@ description: "Reference notes from graduate survey methodology at the University
     </div>
   </section>
   <section class="group fade">
-    <div class="ghead"><span class="num">04</span><div><h2>Deliver</h2><p>What decision-makers can use. Computing, data handling and visualization.</p></div></div>
+    <div class="ghead"><div><h2>Deliver</h2><p>What decision-makers can use. Computing, data handling and visualization.</p></div></div>
     <div class="courses">
         <a class="course" href="courses/fund_comp_data_display_SURV727/SURV727_reference.html"><span class="code">SURV 727</span><h3>Fundamentals of Computing and Data Display</h3><span class="go">Notes →</span></a>
         <a class="course" href="courses/Data_visualization_SURV752/SURV752_reference.html"><span class="code">SURV 752</span><h3>Introduction to Data Visualization</h3><span class="go">Notes →</span></a>

@@ -16,7 +16,7 @@
   const SCENES = [
     { t: "Latent classes in three dimensions", s: "Respondents as points; the classes a model finds, turning in feature space." },
     { t: "Regression, with its uncertainty", s: "A fitted line is only as good as the band around it." },
-    { t: "Bayesian updating", s: "Prior × likelihood → posterior: belief sharpened by data." },
+    { t: "Bayesian updating", s: "What we believed before, sharpened by new data." },
     { t: "The sampling distribution", s: "One mean per sample; together they make inference possible." },
   ];
   const DUR = 8500;
@@ -139,7 +139,7 @@
     if (!capEl) return;
     capEl.classList.add("swap");
     setTimeout(() => {
-      capEl.innerHTML = `<span class="t"><span class="no">0${scene + 1}</span>${SCENES[scene].t}</span><span class="s t">${SCENES[scene].s}</span>`;
+      capEl.innerHTML = `<span class="t">${SCENES[scene].t}</span><span class="s t">${SCENES[scene].s}</span>`;
       capEl.classList.remove("swap");
     }, 260);
     if (reel) [...reel.querySelectorAll(".seg i")].forEach((el, i) => { el.style.width = i < scene ? "100%" : "0%"; });
@@ -147,19 +147,17 @@
 
   // ---------- drawing ----------
   function label(text, x, y, a, align = "left", color) {
-    ctx.font = '11px "JetBrains Mono", ui-monospace, monospace';
+    ctx.font = '12px Inter, system-ui, sans-serif';
     ctx.textAlign = align; ctx.fillStyle = color || ink(0.45 * a);
     ctx.fillText(text, x, y);
   }
-  function axes(a, xl, yl) {
+  function axes(a) {
     ctx.strokeStyle = ink(0.18 * a); ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(plot.x, plot.y); ctx.lineTo(plot.x, plot.b); ctx.lineTo(plot.r, plot.b); ctx.stroke();
     for (let i = 0; i <= 4; i++) {
       const x = plot.x + (i / 4) * plot.w, y = plot.b - (i / 4) * plot.h;
       ctx.beginPath(); ctx.moveTo(x, plot.b); ctx.lineTo(x, plot.b + 4); ctx.moveTo(plot.x - 4, y); ctx.lineTo(plot.x, y); ctx.stroke();
     }
-    if (xl) label(xl, plot.r, plot.b + 20, a, "right");
-    if (yl) { ctx.save(); ctx.translate(plot.x - 16, plot.y); ctx.rotate(-Math.PI / 2); label(yl, 0, 0, a, "right"); ctx.restore(); }
   }
   function curve(f, lo, hi, color, width, dash, upto = 1) {
     ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash || []);
@@ -193,14 +191,13 @@
         const p = project(...V[i], th), q = project(...V[j], th);
         ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
       }
-      [["x₁", [1.15, -1, -1]], ["x₂", [-1, 1.15, -1]], ["x₃", [-1, -1, 1.15]]].forEach(([s, v]) => { const p = project(...v, th); label(s, p[0], p[1], a, "center"); });
       ["class 1", "class 2", "class 3"].forEach((s, i) => {
         const y = plot.y + 4 + i * 16;
         ctx.fillStyle = rgba(pal.cls[i], 0.8 * a); ctx.beginPath(); ctx.arc(plot.r - 60, y - 4, 3, 0, 6.3); ctx.fill();
         label(s, plot.r - 50, y, a);
       });
     } else if (scene === 1) {
-      axes(a, "x", "y");
+      axes(a);
       const prog = ease((t - 1400) / 2200);
       const yAt = x => plot.b - (reg.a + reg.b * x) * plot.h;
       const half = x => (0.03 + 0.16 * (x - 0.5) ** 2) * plot.h;
@@ -213,9 +210,9 @@
         ctx.strokeStyle = rgba(pal.cls[0], 0.9 * a); ctx.lineWidth = 1.8;
         ctx.beginPath(); ctx.moveTo(plot.x, yAt(0)); ctx.lineTo(plot.x + prog * plot.w, yAt(prog)); ctx.stroke();
       }
-      if (prog > 0.95) label(`ŷ = ${reg.a.toFixed(2)} + ${reg.b.toFixed(2)}x   95% CI`, plot.x + 8, plot.y + 10, a * ease((t - 3600) / 600));
+      if (prog > 0.95) label("Best fit, with its 95% confidence band", plot.x + 8, plot.y + 10, a * ease((t - 3600) / 600));
     } else if (scene === 2) {
-      axes(a, "θ", "");
+      axes(a);
       const { lo, hi, m, bins, step, prior, post } = bayes, bw = (hi - lo) / bins;
       const scale = v => m * v * bw * step;              // density → dot-stack height
       curve(v => scale(pdf(v, prior[0], prior[1])), lo, hi, ink(0.35 * a), 1.2, [4, 4]);
@@ -232,12 +229,12 @@
         bayes.data.forEach(d => { const x = plot.x + ((clamp(d, lo, hi) - lo) / (hi - lo)) * plot.w; ctx.beginPath(); ctx.moveTo(x, plot.b + 5); ctx.lineTo(x, plot.b + 12); ctx.stroke(); });
       }
     } else if (scene === 3) {
-      axes(a, "x̄", "");
+      axes(a);
       const { lo, hi, m, bins, step } = clt, bw = (hi - lo) / bins;
       const c = ease((t - DUR * 0.62) / 900) * a;
       if (c > 0) {
         curve(v => m * pdf(v, 0, 1) * bw * step, lo, hi, rgba(pal.cls[1], 0.85 * c), 1.6);
-        label(`N(μ, σ²/n)   ${m} sample means`, plot.x + 8, plot.y + 10, c);
+        label(`${m} sample means`, plot.x + 8, plot.y + 10, c);
       }
     }
   }

@@ -26,9 +26,9 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
 
 
   /* Hero: copy left, the statistics film right */
-  .film { position:relative; min-height:calc(100vh - 58px); overflow:hidden; display:flex; align-items:center; }
+  .film { position:relative; min-height:min(calc(100vh - 58px), 720px); overflow:hidden; display:flex; align-items:center; }
   .film canvas { position:absolute; inset:0; width:100%; height:100%; }
-  .film-copy { position:relative; max-width:34rem; padding:3rem 0 6.5rem; }
+  .film-copy { position:relative; max-width:34rem; padding:2.25rem 0 5.25rem; }
   .film h1 { font-size:30px; font-weight:650; line-height:1.2; margin:0; }
   .film h1.name { font-size:clamp(40px, 5.2vw, 58px); font-weight:700; line-height:1.08; letter-spacing:-0.025em; white-space:nowrap; }
   .film h1.name .deg { font-size:.55em; font-weight:500; color:var(--text-2); letter-spacing:0; }
@@ -36,7 +36,7 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
   .who { font-size:15px; font-weight:600; color:var(--text-2); margin:0 0 1rem; letter-spacing:.02em; }
   .who span { color:var(--accent); margin-left:.5rem; }
   .film .role { display:block; font-size:18px; font-weight:500; color:var(--accent); margin-top:.35rem; letter-spacing:.01em; }
-  .intro { color:var(--text-2); margin:1.4rem 0 0; }
+  .intro { color:var(--text-2); margin:1rem 0 0; }
   .intro + .intro { margin-top:.8rem; }
   .intro a { color:var(--text); font-weight:600; text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:3px; }
   .intro a:hover { color:var(--accent); }
@@ -45,10 +45,9 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
   .tabs li { display:grid; grid-template-columns:7.5rem 1fr; gap:.8rem; align-items:baseline; color:var(--text-2); font-size:15px; }
   .tabs a { color:var(--text); font-weight:600; text-decoration:none; border-bottom:1px solid var(--line-2); justify-self:start; }
   .tabs a:hover { color:var(--accent); border-color:var(--accent); }
-  .film-hud { position:absolute; left:0; right:0; bottom:1.5rem; }
-  .film-hud .wrap { display:flex; justify-content:space-between; align-items:flex-end; gap:1.5rem; }
-  .caption { font:13px/1.5 var(--font); color:var(--text-2); min-height:2.6em; max-width:30rem; margin:0; }
-  .caption .no { color:var(--accent); margin-right:.6rem; }
+  .film-hud { position:absolute; left:0; right:0; bottom:1rem; }
+  .film-hud .wrap { display:flex; align-items:center; gap:1.5rem; }
+  .caption { font:13px/1.5 var(--font); color:var(--text-2); min-height:2.6em; flex:0 1 27rem; margin:0; }
   .caption .t { display:inline-block; transition:opacity .5s, transform .5s; }
   .caption.swap .t { opacity:0; transform:translateY(6px); }
   .caption .s { display:block; color:var(--muted); }
@@ -59,40 +58,40 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
               color:var(--text-2); display:grid; place-items:center; cursor:pointer; }
   .film-btn svg { width:12px; height:12px; }
 
-  /* Sections: generous space, one heading style */
-  .band { padding:6.5rem 0; }
-  #quarto-content > section.band { padding-top:5.5rem; }  /* Quarto zeroes this; also keeps headings clear of the menu */
+  /* Sections: one heading style */
+  .band { padding:3.25rem 0; scroll-margin-top:44px; }
+  #quarto-content > section.band { padding-top:3.25rem; }  /* Quarto zeroes this */
   .band.alt { background:var(--bg-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-  .head { display:flex; align-items:baseline; gap:1rem; margin-bottom:2.75rem; }
-  .head .num { font:13px var(--font); color:var(--accent); }
+  .head { display:flex; align-items:baseline; gap:1rem; margin-bottom:1.25rem; }
   .head p { margin:0 0 0 auto; color:var(--muted); font-size:15px; }
 
   /* Skills: four steps of the survey lifecycle, each with a small moving picture */
-  .flow { position:relative; display:grid; grid-template-columns:repeat(4,1fr); gap:1.25rem; }
+  .flow { position:relative; display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
   .flow::before { content:""; position:absolute; left:6%; right:6%; top:68px; height:2px; background:var(--grad); opacity:.35; }
-  .step { position:relative; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1.2rem 1.2rem 1.3rem; }
-  .pic { height:96px; border-radius:12px; background:var(--bg); border:1px solid var(--line); display:grid; place-items:center; margin-bottom:1rem; }
+  .step { position:relative; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1rem 1.1rem 1.1rem; }
+  .pic { height:96px; border-radius:12px; background:var(--bg); border:1px solid var(--line); display:grid; place-items:center; margin-bottom:.8rem; }
   .pic svg { width:150px; height:80px; overflow:visible; }
-  .step .q { color:var(--muted); font-size:14px; margin:.15rem 0 .85rem; }
+  .step .q { color:var(--muted); font-size:14px; margin:.1rem 0 .65rem; }
   .chips { display:flex; flex-wrap:wrap; gap:.4rem; }
   .chips span { font-size:13px; color:var(--text); background:var(--surface-2); border-radius:999px; padding:.2rem .65rem; }
-  .thread { margin-top:1.5rem; text-align:center; font:13px var(--font); color:var(--muted); }
+  .thread { margin:1.1rem 0 0; text-align:center; font:13px var(--font); color:var(--muted); }
   .thread b { color:var(--accent-3); font-weight:500; }
 
   /* Flip cards */
-  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; }
+  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
   .flip { perspective:1400px; }
   .flip-in { display:grid; transition:transform .7s cubic-bezier(.2,.8,.2,1); transform-style:preserve-3d; height:100%; }
   .flip.on .flip-in { transform:rotateY(180deg); }
   .face { grid-area:1/1; backface-visibility:hidden; -webkit-backface-visibility:hidden; background:var(--surface);
-          border:1px solid var(--line); border-radius:16px; padding:1.4rem 1.4rem 1.2rem; display:flex; flex-direction:column; }
+          border:1px solid var(--line); border-radius:16px; padding:1.1rem 1.2rem 1rem; display:flex; flex-direction:column; }
   .back { transform:rotateY(180deg); background:var(--surface-2); }
   .flip:hover .face { border-color:var(--line-2); }
-  .kind { font:12px var(--font); color:var(--accent-3); text-transform:uppercase; letter-spacing:.08em; margin-bottom:.6rem; }
-  .face h3 { margin-bottom:.8rem; }
+  .kind { font:12px var(--font); color:var(--accent-3); text-transform:uppercase; letter-spacing:.08em; margin-bottom:.35rem; }
+  .face h3 { margin-bottom:.5rem; }
   .gap-l, .lab { font-size:13px; font-weight:600; color:var(--accent); text-transform:uppercase; letter-spacing:.07em; }
-  .face p { margin:.2rem 0 .9rem; color:var(--text-2); font-size:15px; }
-  .face p.imp { color:var(--text); font-size:16px; line-height:1.55; }
+  .face p { margin:.1rem 0 .6rem; color:var(--text-2); font-size:16px; }
+  .back p { font-size:14px; line-height:1.5; }
+  .face p.imp { color:var(--text); font-size:15px; }
   .lab.quiet { color:var(--muted); }
   .flip { cursor:pointer; }
   .foot { margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:.75rem; padding-top:.4rem; }
@@ -103,41 +102,40 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
   .open:hover { text-decoration:underline; }
   .tags { display:flex; flex-wrap:wrap; gap:.35rem; }
   .tags span { font-size:12px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:.1rem .55rem; }
-  .more-btn { display:block; margin:2rem auto 0; border:1px solid var(--line-2); background:transparent; color:var(--text);
+  .more-btn { display:block; margin:1.25rem auto 0; border:1px solid var(--line-2); background:transparent; color:var(--text);
               border-radius:999px; padding:.6rem 1.3rem; cursor:pointer; }
   .more-btn:hover { border-color:var(--accent); }
-  .cards.extra { margin-top:1.25rem; }
+  .cards.extra { margin-top:1rem; }
   .cards.extra[hidden] { display:none; }
 
-  .pub { display:grid; grid-template-columns:5.5rem 1fr; gap:1.25rem; padding:1.1rem 0; border-top:1px solid var(--line); color:var(--text-2); }
+  .pub { display:grid; grid-template-columns:5.5rem 1fr; gap:1rem; padding:.7rem 0; border-top:1px solid var(--line); color:var(--text-2); }
   .pub:first-of-type { border-top:0; }
   .pub .yr { font:14px var(--font); color:var(--muted); padding-top:.15rem; }
   .pub b { color:var(--text); font-weight:600; }
   .pub a { color:var(--accent); }
-  .two { display:grid; grid-template-columns:1.4fr 1fr; gap:4rem; }
-  .edu div { padding:.85rem 0; border-top:1px solid var(--line); color:var(--text-2); }
-  .edu div:first-of-type { border-top:0; }
+  .two { display:grid; gap:2.25rem; }
+  .edu { display:grid; grid-template-columns:repeat(3,1fr); gap:0 1.5rem; }
+  .edu .head { grid-column:1/-1; margin-bottom:.75rem; }
+  .edu div:not(.head) { padding:.75rem 0; border-top:1px solid var(--line); color:var(--text-2); }
   .edu b { display:block; color:var(--text); font-weight:600; }
 
-  .ask { text-align:center; }
-  .ask p { color:var(--text-2); max-width:32rem; margin:.75rem auto 1.5rem; }
   .btn { display:inline-block; padding:.65rem 1.3rem; border-radius:999px; background:var(--text); color:var(--bg); border:0;
          font-weight:600; cursor:pointer; text-decoration:none; transition:transform .2s; }
   .btn:hover { transform:translateY(-2px); }
-  footer { border-top:1px solid var(--line); padding:1.75rem 0 3rem; color:var(--muted); font-size:14px; }
+  footer { border-top:1px solid var(--line); padding:1.25rem 0 1.5rem; color:var(--muted); font-size:14px; }
   footer .wrap { display:flex; justify-content:space-between; }
 
   .fade { opacity:0; transform:translateY(18px); transition:opacity .9s, transform .9s cubic-bezier(.2,.8,.2,1); }
   .fade.in { opacity:1; transform:none; }
-  @media (max-width:980px) { .flow, .cards { grid-template-columns:1fr 1fr; } .flow::before { display:none; } .two { grid-template-columns:1fr; gap:2.5rem; } .film canvas { opacity:.25; } }
-  @media (max-width:620px) { .caption .s { display:none; } .seg { width:22px; }
-    .flow, .cards { grid-template-columns:1fr; } .tabs li { grid-template-columns:1fr; gap:0; } }
+  @media (max-width:980px) { .flow, .cards { grid-template-columns:1fr 1fr; } .flow::before { display:none; } .film canvas { opacity:.25; } }
+  @media (max-width:620px) { .caption { flex:1; } .caption .s { display:none; } .seg { width:22px; }
+    .flow, .cards, .edu { grid-template-columns:1fr; } .pub { grid-template-columns:1fr; gap:0; } .tabs li { grid-template-columns:1fr; gap:0; } }
   @media (prefers-reduced-motion: reduce) { .fade { opacity:1; transform:none; transition:none; } .flip-in { transition:none; } svg animate, svg animateTransform { display:none; } }
-  .path { list-style:none; margin:1.8rem 0 0; padding:0 0 0 .4rem; position:relative; }
+  .path { list-style:none; margin:1.3rem 0 0; padding:0 0 0 .4rem; position:relative; }
   .path::before { content:""; position:absolute; left:calc(.4rem + 6px); top:10px; bottom:18px; width:2px; background:var(--grad);
                   transform-origin:top; transform:scaleY(0); transition:transform 1.6s cubic-bezier(.2,.8,.2,1) .3s; }
   .fade.in .path::before { transform:scaleY(1); }
-  .path li { position:relative; display:grid; grid-template-columns:14px 1fr; gap:1rem; padding:0 0 1.15rem;
+  .path li { position:relative; display:grid; grid-template-columns:14px 1fr; gap:1rem; padding:0 0 .85rem;
              opacity:0; transform:translateX(-8px); transition:opacity .7s, transform .7s; }
   .fade.in .path li { opacity:1; transform:none; }
   .fade.in .path li:nth-child(1) { transition-delay:.4s; } .fade.in .path li:nth-child(2) { transition-delay:.9s; } .fade.in .path li:nth-child(3) { transition-delay:1.4s; }
@@ -146,31 +144,33 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
   .path b { display:block; font-weight:600; }
   .path span { display:block; color:var(--text-2); font-size:15px; }
   .path em { display:block; color:var(--muted); font-size:14px; margin-top:.15rem; max-width:31rem; }
-  .guide { border-bottom:1px solid var(--line); background:var(--bg-2); }
-  .guide .wrap { display:grid; grid-template-columns:repeat(4,1fr); }
-  .guide a { display:block; padding:1.1rem 1.2rem; text-decoration:none; border-left:1px solid var(--line); transition:background .2s; }
-  .guide a:last-child { border-right:1px solid var(--line); }
-  .guide a:hover { background:var(--surface); }
-  .guide a:hover b { color:var(--accent); }
-  .guide b { display:block; font-weight:600; }
-  .guide span { color:var(--muted); font-size:14px; }
-  @media (max-width:800px) { .guide .wrap { grid-template-columns:1fr 1fr; } }
+  /* Ask me: the one gradient block on the page, so it stands out */
+  .askme { display:flex; align-items:center; gap:1.4rem; width:100%; text-align:left; cursor:pointer; color:var(--text); margin:0 0 1rem;
+           padding:1.1rem 1.4rem; border:2px solid transparent; border-radius:18px;
+           background:linear-gradient(100deg,#4a3a44,#3b3550 60%,#333d5c) padding-box, var(--grad) border-box;
+           box-shadow:0 22px 50px -30px #e7799a; transition:box-shadow .25s; }
+  .askme:hover, .askme:focus-visible { box-shadow:0 22px 60px -22px #e7799a; outline:none; }
+  .askme .av { flex:none; width:56px; height:56px; border-radius:50%; background:var(--grad); display:grid; place-items:center; font-weight:700; color:#1a2130; }
+  .askme .tx { flex:1; }
+  .askme .tx b { display:block; font-size:18px; font-weight:600; }
+  .askme .tx span { color:var(--text-2); }
+  .askme .go { flex:none; background:var(--grad); color:#1a2130; font-weight:700; border-radius:999px; padding:.7rem 1.3rem; }
+  @media (max-width:620px) { .askme { flex-wrap:wrap; gap:1rem; padding:1.3rem; } .askme .go { flex:1 0 100%; text-align:center; } }
 </style>
 <section class="film" aria-label="Introduction">
   <canvas id="film-canvas" aria-hidden="true"></canvas>
   <div class="wrap" style="width:100%">
     <div class="film-copy fade">
       <h1 class="name">Kevin Linares<span class="deg">, M.S., M.A.</span></h1>
-      <p class="intro">I was born and raised in Southern California, and I was a child when the 1992 Los Angeles riots reached my neighborhood. I learned early that attitudes build long before anyone acts on them. My work asks how social forces shape <b>what people think and feel, and how to measure it before it turns into what they do.</b></p>
-      <p class="intro">Life and training across cultures taught me that the same question can mean different things to different people. So I treat every answer as evidence to be tested, whether it comes from a person or a model.</p>
-      <p class="intro">That is how I bring AI into survey research: to <a href="https://github.com/klinares/DrSvyR/tree/main/QuestionR">evaluate questionnaires</a> before they reach the field, <a href="https://github.com/klinares/Latent_to_Language">impute the answers</a> people leave blank, and <a href="https://github.com/klinares/DrSvyR/tree/main/svysegment">label the segments</a> a model finds. AI drafts, survey science tests, and a person decides.</p>
+      <p class="intro">I am a survey methodologist working at the intersection of psychology, AI, and data science. My research question: <b>how can AI help us measure what people think without distorting it?</b></p>
+      <p class="intro">The <a href="/methods.html">total survey error framework</a> guides my approach: find where error enters, then test whether AI reduces it. I apply it to evaluating questionnaires, imputing missing answers, and labeling segments.</p>
       <ol class="path">
         <li><span class="dot"></span><div><b>Behavioral scientist</b><span>Cross-cultural psychology, psychometrics, community health research</span>
-          <em>Wrote survey questions from fieldwork in a virtual world, and tested Spanish and English versions so they ask the same thing. Showed that a gender gap on a child behavior questionnaire came mostly from how adults answered, not from the children. Built a health database of about 10,000 adolescents in Mexico.</em></div></li>
+          <em>How culture, wording and context shape an answer.</em></div></li>
         <li><span class="dot"></span><div><b>Survey statistician</b><span>Sampling, weighting, small area estimation, total survey error</span>
-          <em>Designs that reach the people who are hardest to count, and estimates that say how sure they are.</em></div></li>
+          <em>Reaching people who are hard to count, and saying how sure we are.</em></div></li>
         <li><span class="dot"></span><div><b>Data scientist</b><span>MS in Survey and Data Science</span>
-          <em>Bayesian and multilevel models, machine learning and language models, each tested against survey standards before it is trusted.</em></div></li>
+          <em>Bayesian models, machine learning and LLMs, tested before they are trusted.</em></div></li>
       </ol>
     </div>
   </div>
@@ -180,15 +180,16 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
   </div></div>
 </section>
 
-<div class="guide"><div class="wrap">
-  <a href="#work"><b>Work</b><span>The gap each project closed, and its impact</span></a>
-  <a href="/methods.html"><b>Methods</b><span>An atlas of survey error, surveys to AI</span></a>
-  <a href="/coursework.html"><b>Coursework</b><span>My graduate reference notes</span></a>
-  <a href="#" data-ask><b>Ask me</b><span>An AI version of me answers</span></a>
-</div></div>
 <section class="band alt">
   <div class="wrap">
-    <div class="head fade"><span class="num">01</span><h2>What I bring</h2><p>From the question to the decision</p></div>
+    <div class="head fade"><h2>What I bring</h2><p>From the question to the decision</p></div>
+    <div class="fade">
+      <button class="askme" type="button" data-ask>
+        <span class="av" aria-hidden="true">KL</span>
+        <span class="tx"><b>Ask me</b><span>An AI version of me answers questions about my work. It can be wrong.</span></span>
+        <span class="go">Start a conversation</span>
+      </button>
+    </div>
     <div class="flow fade">
 
       <div class="step">
@@ -264,7 +265,7 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
 
 <section class="band" id="work">
   <div class="wrap">
-    <div class="head fade"><span class="num">02</span><h2>Selected work</h2><p>Read the gap, then flip the card for the impact</p></div>
+    <div class="head fade"><h2>Selected work</h2><p>Read the gap, then flip the card for the impact</p></div>
 
     <div class="cards fade">
       <!-- card -->
@@ -449,7 +450,7 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
 <section class="band alt">
   <div class="wrap two">
     <div class="fade">
-      <div class="head"><span class="num">03</span><h2>Publications</h2></div>
+      <div class="head"><h2>Publications</h2></div>
       <div class="pub"><span class="yr">In review</span><div>Linares, K. A. <b>Latent to Language: Psychometric context engineering for LLM-based imputation.</b> Social Science Computer Review. <a href="https://github.com/klinares/Latent_to_Language/blob/main/manuscript/final_paper_linares.pdf">Manuscript</a></div></div>
       <div class="pub"><span class="yr">2018</span><div>Willimack, D. K., Linares, K. A., Kriz, B., &amp; Beck, J. L. <b>Experimenting with alternative question designs for "other, specify" product information in establishment surveys.</b> Federal Committee on Statistical Methodology Research and Policy Conference, Washington, DC.</div></div>
       <div class="pub"><span class="yr">2015</span><div>Guan, S. S. A., Subrahmanyam, K., Linares, K. A., &amp; Cheng, R. <b>Beauty in the eye of the beholder? Attractiveness in a virtual world.</b> Cyberpsychology: Journal of Psychosocial Research on Cyberspace, 9(2). <a href="https://cyberpsychology.eu/article/view/4337">Article</a></div></div>
@@ -457,19 +458,11 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
       <div class="pub"><span class="yr">2011</span><div>Linares, K. A., Subrahmanyam, K., Cheng, R., &amp; Guan, S. A. <b>A second life within Second Life: Are virtual world users creating new selves and new lives?</b> International Journal of Cyber Behavior, Psychology and Learning, 1(3). <a href="https://doi.org/10.4018/ijcbpl.2011070104">DOI</a></div></div>
     </div>
     <div class="fade edu">
-      <div class="head"><span class="num">04</span><h2>Education</h2></div>
+      <div class="head"><h2>Education</h2></div>
       <div><b>MS, Survey and Data Science</b>University of Maryland JPSM, with the University of Michigan Survey Research Center</div>
       <div><b>MA, Psychology</b>California State University, Los Angeles</div>
       <div><b>Postgraduate study, Human Development</b>University of Illinois Urbana-Champaign</div>
     </div>
-  </div>
-</section>
-
-<section class="band ask" id="ask">
-  <div class="wrap fade">
-    <h2>Have a question about the work?</h2>
-    <p>An AI version of me answers from what's on this site. It's an AI, so it can be wrong.</p>
-    <button class="btn" type="button" data-ask>Start a conversation</button>
   </div>
 </section>
 
