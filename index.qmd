@@ -37,6 +37,7 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
   .who span { color:var(--accent); margin-left:.5rem; }
   .film .role { display:block; font-size:18px; font-weight:500; color:var(--accent); margin-top:.35rem; letter-spacing:.01em; }
   .intro { color:var(--text-2); margin:1.4rem 0 0; }
+  .intro + .intro { margin-top:.8rem; }
   .intro b { color:var(--text); font-weight:600; }
   .tabs { margin:1.6rem 0 0; padding:0; list-style:none; display:grid; gap:.55rem; }
   .tabs li { display:grid; grid-template-columns:7.5rem 1fr; gap:.8rem; align-items:baseline; color:var(--text-2); font-size:15px; }
@@ -58,6 +59,7 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
 
   /* Sections: generous space, one heading style */
   .band { padding:6.5rem 0; }
+  #quarto-content > section.band { padding-top:5.5rem; }  /* Quarto zeroes this; also keeps headings clear of the menu */
   .band.alt { background:var(--bg-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
   .head { display:flex; align-items:baseline; gap:1rem; margin-bottom:2.75rem; }
   .head .num { font:13px var(--font); color:var(--accent); }
@@ -66,9 +68,7 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
   /* Skills: four steps of the survey lifecycle, each with a small moving picture */
   .flow { position:relative; display:grid; grid-template-columns:repeat(4,1fr); gap:1.25rem; }
   .flow::before { content:""; position:absolute; left:6%; right:6%; top:68px; height:2px; background:var(--grad); opacity:.35; }
-  .step { position:relative; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1.2rem 1.2rem 1.3rem;
-          transition:transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s; }
-  .step:hover { transform:translateY(-4px); border-color:var(--line-2); }
+  .step { position:relative; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1.2rem 1.2rem 1.3rem; }
   .pic { height:96px; border-radius:12px; background:var(--bg); border:1px solid var(--line); display:grid; place-items:center; margin-bottom:1rem; }
   .pic svg { width:150px; height:80px; overflow:visible; }
   .step .q { color:var(--muted); font-size:14px; margin:.15rem 0 .85rem; }
@@ -90,8 +90,11 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
   .face h3 { margin-bottom:.8rem; }
   .gap-l, .lab { font-size:13px; font-weight:600; color:var(--accent); text-transform:uppercase; letter-spacing:.07em; }
   .face p { margin:.2rem 0 .9rem; color:var(--text-2); font-size:15px; }
+  .face p.imp { color:var(--text); font-size:16px; line-height:1.55; }
+  .lab.quiet { color:var(--muted); }
+  .flip { cursor:pointer; }
   .foot { margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:.75rem; padding-top:.4rem; }
-  .turn { border:1px solid var(--line-2); background:transparent; color:var(--text); border-radius:999px; padding:.35rem .85rem;
+  .turn { flex:none; border:1px solid var(--line-2); background:transparent; color:var(--text); border-radius:999px; padding:.35rem .85rem;
           font-size:14px; cursor:pointer; transition:border-color .2s, color .2s; }
   .turn:hover { border-color:var(--accent); color:var(--accent); }
   .open { font-size:14px; font-weight:600; color:var(--accent); text-decoration:none; }
@@ -125,7 +128,8 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
   .fade { opacity:0; transform:translateY(18px); transition:opacity .9s, transform .9s cubic-bezier(.2,.8,.2,1); }
   .fade.in { opacity:1; transform:none; }
   @media (max-width:980px) { .flow, .cards { grid-template-columns:1fr 1fr; } .flow::before { display:none; } .two { grid-template-columns:1fr; gap:2.5rem; } .film canvas { opacity:.25; } }
-  @media (max-width:620px) { .flow, .cards { grid-template-columns:1fr; } .tabs li { grid-template-columns:1fr; gap:0; } }
+  @media (max-width:620px) { .caption .s { display:none; } .seg { width:22px; }
+    .flow, .cards { grid-template-columns:1fr; } .tabs li { grid-template-columns:1fr; gap:0; } }
   @media (prefers-reduced-motion: reduce) { .fade { opacity:1; transform:none; transition:none; } .flip-in { transition:none; } svg animate, svg animateTransform { display:none; } }
   .path { list-style:none; margin:1.8rem 0 0; padding:0 0 0 .4rem; position:relative; }
   .path::before { content:""; position:absolute; left:calc(.4rem + 6px); top:10px; bottom:18px; width:2px; background:var(--grad);
@@ -140,76 +144,6 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
   .path b { display:block; font-weight:600; }
   .path span { display:block; color:var(--text-2); font-size:15px; }
   .path em { display:block; color:var(--muted); font-size:14px; margin-top:.15rem; max-width:31rem; }
-  /* work network */
-  .net { margin:0 0 3rem; }
-  .net-bar { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; margin-bottom:.8rem; }
-  .net-legend { display:flex; flex-wrap:wrap; gap:.45rem; }
-  .net-legend button, .net-chips button { --c:#fff; font:500 13px/1 var(--font); color:var(--text-2); background:transparent; cursor:pointer;
-    border:1px solid var(--line); border-radius:999px; padding:.45rem .75rem .45rem .6rem; display:inline-flex; align-items:center; gap:.45rem; transition:border-color .2s, color .2s; }
-  .net-legend button::before, .net-chips button::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--c); }
-  .net-legend button:hover, .net-chips button:hover { color:var(--text); border-color:var(--c); }
-  .net-expand { flex:none; font:600 13px/1 var(--font); color:var(--text); background:var(--surface); border:1px solid rgba(255,255,255,.17);
-    border-radius:999px; padding:.5rem .9rem; cursor:pointer; }
-  .net-expand:hover { border-color:var(--accent); }
-  .net-stage { position:relative; height:560px; border:1px solid var(--line); border-radius:18px; overflow:hidden;
-    background:radial-gradient(ellipse at 50% 45%, #222c3e 0%, #1a2130 70%); transition:height .5s cubic-bezier(.2,.8,.2,1); }
-  .net-stage canvas { display:block; width:100%; height:100%; touch-action:none; }
-  .net-tip { position:absolute; left:0; top:0; pointer-events:none; font:600 13px/1 var(--font); color:var(--bg); background:var(--text);
-    border-radius:6px; padding:.35rem .55rem; opacity:0; transition:opacity .15s; white-space:nowrap; }
-  .net-tip.on { opacity:1; }
-  .net-hint { position:absolute; left:1rem; bottom:.6rem; margin:0; font-size:13px; color:var(--muted); pointer-events:none; }
-  .net-panel { position:absolute; top:.8rem; right:.8rem; bottom:.8rem; width:min(360px, 40%); overflow:auto; background:rgba(37,47,65,.94);
-    backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.14); border-radius:14px; padding:1.2rem 1.3rem;
-    transform:translateX(24px); opacity:0; pointer-events:none; transition:transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s; }
-  .net-panel.on { transform:none; opacity:1; pointer-events:auto; }
-  .net .net-panel:not(.on) { opacity:0; visibility:hidden; transition:transform .45s, opacity .3s, visibility 0s .3s; }
-  .net-panel h3 { font-size:18px; margin:.7rem 0 .6rem; }
-  .net-panel p { color:var(--text-2); font-size:15px; margin:.15rem 0 .8rem; }
-  .net-l { font-size:12px; font-weight:600; color:var(--accent); text-transform:uppercase; letter-spacing:.07em; }
-  .net-chips { display:flex; flex-wrap:wrap; gap:.35rem; padding-right:1.5rem; }
-  .net-chips button { font-size:12px; padding:.35rem .6rem .35rem .5rem; }
-  .net-open { color:var(--accent); font-weight:600; text-decoration:none; font-size:14px; }
-  .net-x { position:absolute; top:.6rem; right:.7rem; background:none; border:0; color:var(--muted); font-size:22px; line-height:1; cursor:pointer; }
-  .net-x:hover { color:var(--text); }
-  .net-list { list-style:none; padding:0; margin:.4rem 0 0; }
-  .net-list li { border-top:1px solid var(--line); }
-  .net-list button { width:100%; text-align:left; background:none; border:0; color:var(--text); font:500 15px/1.4 var(--font); padding:.6rem 0; cursor:pointer; }
-  .net-list button:hover { color:var(--accent); }
-  .net.full { position:fixed; inset:0; z-index:80; margin:0; padding:1rem 1.25rem; background:var(--bg); display:flex; flex-direction:column; animation:netIn .35s ease; }
-  .net.full .net-stage { flex:1; height:auto; }
-  html.net-lock { overflow:hidden; }
-  @keyframes netIn { from { opacity:0; transform:scale(.985); } to { opacity:1; transform:none; } }
-  @media (max-width:760px) {
-    .net-bar { flex-direction:column-reverse; }
-    .net-stage { height:460px; }
-    .net-legend button { font-size:12px; padding:.35rem .6rem .35rem .5rem; }
-    .net-panel { left:.6rem; right:.6rem; top:auto; bottom:.6rem; width:auto; max-height:62%; transform:translateY(24px); }
-    .net-hint { display:none; }
-  }
-  /* step tiles select their hub in the network */
-  #work .step { cursor:pointer; transition:border-color .25s, transform .25s, box-shadow .25s; }
-  #work .step:hover, #work .step:focus-visible { transform:translateY(-3px); outline:none; }
-  #work .step[data-step="design"]  { --sc:#8f9bff; } #work .step[data-step="measure"] { --sc:#4fd1c5; }
-  #work .step[data-step="model"]   { --sc:#f08a62; } #work .step[data-step="deliver"] { --sc:#c08ae6; }
-  #work .step:hover, #work .step:focus-visible, #work .step.on { border-color:var(--sc); }
-  #work .step.on { box-shadow:0 0 0 1px var(--sc), 0 18px 40px -24px var(--sc); }
-  #work .step h3 { color:var(--sc); }
-  #work .flow { margin-bottom:1.6rem; }
-  .net-lab { font-size:13px; color:var(--muted); align-self:center; margin-right:.2rem; }
-  .net-legend button[aria-pressed="true"] { color:var(--text); border-color:var(--c); background:rgba(255,255,255,.05); }
-  .net-pic { background:var(--bg); border-radius:10px; padding:.6rem; margin:.2rem 1.6rem .2rem 0; }
-  .net-pic svg { display:block; width:100%; height:auto; }
-  .net-skills { display:flex; flex-wrap:wrap; gap:.35rem; margin:.2rem 0 1rem; }
-  .net-skills span { font-size:12px; color:var(--text-2); background:var(--surface-2); border-radius:999px; padding:.3rem .6rem; }
-  .net-chips .thr { border-style:dashed; }
-  .listview { margin-top:2rem; }
-  .listview summary { cursor:pointer; list-style:none; display:inline-flex; align-items:center; gap:.5rem; font-weight:600; font-size:15px; color:var(--text);
-    border:1px solid rgba(255,255,255,.17); border-radius:999px; padding:.55rem 1.1rem; }
-  .listview summary::-webkit-details-marker { display:none; }
-  .listview summary::after { content:"▾"; color:var(--muted); transition:transform .2s; }
-  .listview[open] summary::after { transform:rotate(180deg); }
-  .listview summary:hover { border-color:var(--accent); }
-  .listview .cards { margin-top:1.4rem; animation:netIn .35s ease; }
   .guide { border-bottom:1px solid var(--line); background:var(--bg-2); }
   .guide .wrap { display:grid; grid-template-columns:repeat(4,1fr); }
   .guide a { display:block; padding:1.1rem 1.2rem; text-decoration:none; border-left:1px solid var(--line); transition:background .2s; }
@@ -225,10 +159,11 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
   <div class="wrap" style="width:100%">
     <div class="film-copy fade">
       <h1 class="name">Kevin Linares<span class="deg">, M.S., M.A.</span></h1>
-      <p class="intro">I grew up in Los Angeles and watched the 1992 riots reshape my neighborhood. That is where my question began: how do we measure what people think and feel before it turns into what they do? Each step of my training added a way to answer it.</p>
+      <p class="intro">I was born and raised in Southern California. One terrifying experience in my neighborhood, the 1992 Los Angeles riots, solidified my curiosity about how social forces shape human behavior and political attitudes. Each step of my training, coupled with my life experiences, guides how I integrate AI into survey research.</p>
+      <p class="intro">The kind of question I typically answer with data science: <b>how do we measure what people think and feel before it turns into what they do?</b></p>
       <ol class="path">
-        <li><span class="dot"></span><div><b>Behavioral scientist</b><span>Psychology, then doctoral study in human development and public health</span>
-          <em>Wrote survey questions from fieldwork in a virtual world. Showed that a gender gap on a child behavior questionnaire came from how adults answered, not from the children. Built a 10,000-respondent adolescent health database.</em></div></li>
+        <li><span class="dot"></span><div><b>Behavioral scientist</b><span>Cross-cultural psychology, psychometrics, community health research</span>
+          <em>Wrote survey questions from fieldwork in a virtual world, and tested Spanish and English versions so they ask the same thing. Showed that a gender gap on a child behavior questionnaire came mostly from how adults answered, not from the children. Built a health database of about 10,000 adolescents in Mexico.</em></div></li>
         <li><span class="dot"></span><div><b>Survey statistician</b><span>Sampling, weighting, small area estimation, total survey error</span>
           <em>Designs that reach the people who are hardest to count, and estimates that say how sure they are.</em></div></li>
         <li><span class="dot"></span><div><b>Data scientist</b><span>MS in Survey and Data Science</span>
@@ -243,17 +178,17 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
 </section>
 
 <div class="guide"><div class="wrap">
-  <a href="#work"><b>Work</b><span>Project Harness: how my projects connect</span></a>
+  <a href="#work"><b>Work</b><span>The gap each project closed, and its impact</span></a>
   <a href="/methods.html"><b>Methods</b><span>An atlas of survey error, surveys to AI</span></a>
   <a href="/coursework.html"><b>Coursework</b><span>My graduate reference notes</span></a>
   <a href="#" data-ask><b>Ask me</b><span>An AI version of me answers</span></a>
 </div></div>
-<section class="band alt" id="work">
+<section class="band alt">
   <div class="wrap">
-    <div class="head fade"><span class="num">01</span><h2>Project Harness</h2><p>Four steps, thirteen projects. Pick a step, a thread or a project.</p></div>
+    <div class="head fade"><span class="num">01</span><h2>What I bring</h2><p>From the question to the decision</p></div>
     <div class="flow fade">
 
-      <div class="step" data-step="design">
+      <div class="step">
         <div class="pic"><svg viewBox="0 0 150 80" aria-hidden="true">
           <!-- Design: a frame of units; strata bands; selected units light up -->
           <rect x="2" y="2" width="146" height="24" rx="5" fill="rgba(143,155,255,.08)"/><rect x="2" y="28" width="146" height="24" rx="5" fill="rgba(79,209,197,.07)"/><rect x="2" y="54" width="146" height="24" rx="5" fill="rgba(240,138,98,.07)"/>
@@ -273,7 +208,7 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
         <div class="chips"><span>Probability sampling</span><span>PPS &amp; stratification</span><span>Weighting &amp; calibration</span><span>MRP &amp; small areas</span></div>
       </div>
 
-      <div class="step" data-step="measure">
+      <div class="step">
         <div class="pic"><svg viewBox="0 0 150 80" aria-hidden="true">
           <!-- Measure: a latent variable and its indicators -->
           <circle cx="75" cy="18" r="14" fill="none" stroke="#4fd1c5" stroke-width="2"/>
@@ -290,7 +225,7 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
         <div class="chips"><span>Questionnaire design</span><span>Latent class</span><span>CFA / IRT</span><span>Measurement invariance</span></div>
       </div>
 
-      <div class="step" data-step="model">
+      <div class="step">
         <div class="pic"><svg viewBox="0 0 150 80" aria-hidden="true">
           <!-- Model: a wide prior sharpening into a posterior -->
           <line x1="4" y1="74" x2="146" y2="74" stroke="#5d6779"/>
@@ -304,7 +239,7 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
         <div class="chips"><span>Bayesian &amp; multilevel</span><span>Machine learning</span><span>NLP &amp; LLMs</span><span>Multiple imputation</span></div>
       </div>
 
-      <div class="step" data-step="deliver">
+      <div class="step">
         <div class="pic"><svg viewBox="0 0 150 80" aria-hidden="true">
           <!-- Deliver: estimates with their intervals -->
           <line x1="4" y1="74" x2="146" y2="74" stroke="#5d6779"/>
@@ -320,23 +255,15 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
         <div class="chips"><span>R · Python · SQL</span><span>Cloud pipelines</span><span>Shiny tools</span><span>Uncertainty, explained</span></div>
       </div>
     </div>
-    <div class="net fade" data-net>
-      <div class="net-bar">
-        <div class="net-legend" aria-label="Threads"><span class="net-lab">Threads</span></div>
-        <button class="net-expand" type="button" data-net-expand aria-expanded="false">Expand ⤢</button>
-      </div>
-      <div class="net-stage">
-        <canvas aria-label="Network of projects grouped by the four steps. The same projects are listed as cards below."></canvas>
-        <div class="net-tip" aria-hidden="true"></div>
-        <aside class="net-panel" aria-live="polite"></aside>
-        <p class="net-hint">Click a step or a project. Drag to rearrange.</p>
-      </div>
-    </div>
-
     <p class="thread fade">The thread through every step: <b>total survey error</b>, checked before anyone acts on a number.</p>
-    <details class="listview">
-      <summary>See all 13 projects as cards</summary>
-    <div class="cards">
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head fade"><span class="num">02</span><h2>Selected work</h2><p>Read the gap, then flip the card for the impact</p></div>
+
+    <div class="cards fade">
       <!-- card -->
       <div class="flip"><div class="flip-in">
         <div class="face front">
@@ -344,14 +271,15 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
           <h3>Latent-to-Language</h3>
           <div class="gap-l">The gap</div>
           <p>Language models fill in missing survey answers as if questions were unrelated columns.</p>
-          <div class="foot"><div class="tags"><span>IRT</span><span>LLMs</span><span>Imputation</span></div><button class="turn" type="button">Flip ↻</button></div>
+          <div class="foot"><div class="tags"><span>IRT</span><span>LLMs</span><span>Imputation</span></div><button class="turn" type="button">See the impact</button></div>
         </div>
         <div class="face back">
-          <div class="lab">How</div>
-          <p>Fed the psychometric model's results into the prompt, then tested two LLMs against two tree-based imputers on two Latin American surveys.</p>
+          <h3>Latent-to-Language</h3>
           <div class="lab">Impact</div>
-          <p>Every layer of psychometric context lowered error, most under heavy missingness. Manuscript in review at Social Science Computer Review.</p>
-          <div class="foot"><a class="open" href="https://github.com/klinares/Latent_to_Language/blob/main/manuscript/final_paper_linares.pdf">Read the paper →</a><button class="turn" type="button">↺</button></div>
+          <p class="imp">Every layer of psychometric context lowered error, most under heavy missingness. Manuscript in review at Social Science Computer Review.</p>
+          <div class="lab quiet">How</div>
+          <p>Fed the psychometric model's results into the prompt, then tested two LLMs against two tree-based imputers on two Latin American surveys.</p>
+          <div class="foot"><a class="open" href="https://github.com/klinares/Latent_to_Language/blob/main/manuscript/final_paper_linares.pdf">Read the paper →</a><button class="turn" type="button">Back</button></div>
         </div>
       </div></div>
 
@@ -361,14 +289,15 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
           <h3>DrSvyR</h3>
           <div class="gap-l">The gap</div>
           <p>AI assistants make survey decisions and produce numbers no one can trace.</p>
-          <div class="foot"><div class="tags"><span>Shiny</span><span>LCA</span><span>RAG</span></div><button class="turn" type="button">Flip ↻</button></div>
+          <div class="foot"><div class="tags"><span>Shiny</span><span>LCA</span><span>RAG</span></div><button class="turn" type="button">See the impact</button></div>
         </div>
         <div class="face back">
-          <div class="lab">How</div>
-          <p>Four tools on one engine: a chat interviews the analyst, R checks every value and computes every number, and nothing applies until the analyst confirms.</p>
+          <h3>DrSvyR</h3>
           <div class="lab">Impact</div>
-          <p>Segmentation, questionnaire review, a cited methods assistant and verified charts, with results that reproduce exactly.</p>
-          <div class="foot"><a class="open" href="https://github.com/klinares/DrSvyR">Open on GitHub →</a><button class="turn" type="button">↺</button></div>
+          <p class="imp">Segmentation, questionnaire review, a cited methods assistant and verified charts, with results that reproduce exactly.</p>
+          <div class="lab quiet">How</div>
+          <p>Four tools on one engine: a chat interviews the analyst, R checks every value and computes every number, and nothing applies until the analyst confirms.</p>
+          <div class="foot"><a class="open" href="https://github.com/klinares/DrSvyR">Open on GitHub →</a><button class="turn" type="button">Back</button></div>
         </div>
       </div></div>
 
@@ -378,14 +307,15 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
           <h3>WISE</h3>
           <div class="gap-l">The gap</div>
           <p>Latent class and factor models ignore the survey design and understate uncertainty.</p>
-          <div class="foot"><div class="tags"><span>LCA</span><span>CFA</span><span>Replicates</span></div><button class="turn" type="button">Flip ↻</button></div>
+          <div class="foot"><div class="tags"><span>LCA</span><span>CFA</span><span>Replicates</span></div><button class="turn" type="button">See the impact</button></div>
         </div>
         <div class="face back">
-          <div class="lab">How</div>
-          <p>One jackknife replicate design produces every standard error, from the measurement model to the final domain estimates.</p>
+          <h3>WISE</h3>
           <div class="lab">Impact</div>
-          <p>Shows, parameter by parameter, how far the default error was off. New statistics need no new variance code.</p>
-          <div class="foot"><a class="open" href="https://github.com/klinares/weighted_inference_survey_estimation">Open on GitHub →</a><button class="turn" type="button">↺</button></div>
+          <p class="imp">Shows, parameter by parameter, how far the default error was off. New statistics need no new variance code.</p>
+          <div class="lab quiet">How</div>
+          <p>One jackknife replicate design produces every standard error, from the measurement model to the final domain estimates.</p>
+          <div class="foot"><a class="open" href="https://github.com/klinares/weighted_inference_survey_estimation">Open on GitHub →</a><button class="turn" type="button">Back</button></div>
         </div>
       </div></div>
 
@@ -395,14 +325,15 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
           <h3>Detroit transportation survey</h3>
           <div class="gap-l">The gap</div>
           <p>Four age groups needed equal-weight samples and interviewers needed even workloads, from one design.</p>
-          <div class="foot"><div class="tags"><span>PPS</span><span>Multi-stage</span></div><button class="turn" type="button">Flip ↻</button></div>
+          <div class="foot"><div class="tags"><span>PPS</span><span>Multi-stage</span></div><button class="turn" type="button">See the impact</button></div>
         </div>
         <div class="face back">
-          <div class="lab">How</div>
-          <p>A three-stage area sample on Census data, with a composite measure of size and a variance estimator suited to systematic selection.</p>
+          <h3>Detroit transportation survey</h3>
           <div class="lab">Impact</div>
-          <p>Self-weighting samples in all four age groups (n = 1,000) and even workloads across 265 tracts.</p>
-          <div class="foot"><a class="open" href="https://github.com/klinares/eight-mile-sample">Open on GitHub →</a><button class="turn" type="button">↺</button></div>
+          <p class="imp">Self-weighting samples in all four age groups (n = 1,000) and even workloads across 265 tracts.</p>
+          <div class="lab quiet">How</div>
+          <p>A three-stage area sample on Census data, with a composite measure of size and a variance estimator suited to systematic selection.</p>
+          <div class="foot"><a class="open" href="https://github.com/klinares/eight-mile-sample">Open on GitHub →</a><button class="turn" type="button">Back</button></div>
         </div>
       </div></div>
 
@@ -412,14 +343,15 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
           <h3>Michigan teen health survey</h3>
           <div class="gap-l">The gap</div>
           <p>The state needed precise estimates on three outcomes within a $500K budget.</p>
-          <div class="foot"><div class="tags"><span>Stratification</span><span>DEFF</span></div><button class="turn" type="button">Flip ↻</button></div>
+          <div class="foot"><div class="tags"><span>Stratification</span><span>DEFF</span></div><button class="turn" type="button">See the impact</button></div>
         </div>
         <div class="face back">
-          <div class="lab">How</div>
-          <p>A two-stage stratified school design, with cluster size set from pilot design effects and room for expected nonresponse.</p>
+          <h3>Michigan teen health survey</h3>
           <div class="lab">Impact</div>
-          <p>CV ≤ 0.05 on all three outcomes, with 88 schools and about 4,700 students.</p>
-          <div class="foot"><a class="open" href="https://github.com/klinares/michigan-teen-survey-design">Open on GitHub →</a><button class="turn" type="button">↺</button></div>
+          <p class="imp">CV ≤ 0.05 on all three outcomes, with 88 schools and about 4,700 students.</p>
+          <div class="lab quiet">How</div>
+          <p>A two-stage stratified school design, with cluster size set from pilot design effects and room for expected nonresponse.</p>
+          <div class="foot"><a class="open" href="https://github.com/klinares/michigan-teen-survey-design">Open on GitHub →</a><button class="turn" type="button">Back</button></div>
         </div>
       </div></div>
 
@@ -429,90 +361,92 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
           <h3>DOGE Days on Reddit</h3>
           <div class="gap-l">The gap</div>
           <p>Opinion on federal job cuts moved faster than surveys, and social media data has unknown error.</p>
-          <div class="foot"><div class="tags"><span>NLP</span><span>LLMs</span><span>TEF</span></div><button class="turn" type="button">Flip ↻</button></div>
+          <div class="foot"><div class="tags"><span>NLP</span><span>LLMs</span><span>TEF</span></div><button class="turn" type="button">See the impact</button></div>
         </div>
         <div class="face back">
-          <div class="lab">How</div>
-          <p>Four raters hand-coded stance, then trained classifiers and zero-shot LLMs were compared on 13,000+ posts and comments.</p>
+          <h3>DOGE Days on Reddit</h3>
           <div class="lab">Impact</div>
-          <p>A tested answer to when digital trace data can stand beside a probability survey, and how far LLM coding can be trusted.</p>
-          <div class="foot"><a class="open" href="https://github.com/klinares/DOGE_Days_R_Over">Open on GitHub →</a><button class="turn" type="button">↺</button></div>
+          <p class="imp">A tested answer to when digital trace data can stand beside a probability survey, and how far LLM coding can be trusted.</p>
+          <div class="lab quiet">How</div>
+          <p>Four raters hand-coded stance, then trained classifiers and zero-shot LLMs were compared on 13,000+ posts and comments.</p>
+          <div class="foot"><a class="open" href="https://github.com/klinares/DOGE_Days_R_Over">Open on GitHub →</a><button class="turn" type="button">Back</button></div>
         </div>
       </div></div>
     </div>
 
-    <div class="cards">
+    <button class="more-btn" type="button" aria-expanded="false" data-more>Show 7 more projects</button>
+
+    <div class="cards extra" hidden>
       <div class="flip"><div class="flip-in">
         <div class="face front"><div class="kind">Found data · AI</div><h3>Hot Topic</h3><div class="gap-l">The gap</div>
           <p>Large text collections are summarized without saying how sure we are.</p>
-          <div class="foot"><div class="tags"><span>STM</span><span>Stance</span></div><button class="turn" type="button">Flip ↻</button></div></div>
-        <div class="face back"><div class="lab">How</div><p>Topic models track each subject's share over time; a separate step codes stance, checked against hand coding.</p>
-          <div class="lab">Impact</div><p>Trends and stance with intervals, and a model that drafts labels but never decides the topics.</p>
-          <div class="foot"><a class="open" href="https://github.com/klinares/hot_topic">Open on GitHub →</a><button class="turn" type="button">↺</button></div></div>
+          <div class="foot"><div class="tags"><span>STM</span><span>Stance</span></div><button class="turn" type="button">See the impact</button></div></div>
+        <div class="face back"><h3>Hot Topic</h3><div class="lab">Impact</div><p class="imp">Trends and stance with intervals, and a model that drafts labels but never decides the topics.</p>
+          <div class="lab quiet">How</div><p>Topic models track each subject's share over time; a separate step codes stance, checked against hand coding.</p>
+          <div class="foot"><a class="open" href="https://github.com/klinares/hot_topic">Open on GitHub →</a><button class="turn" type="button">Back</button></div></div>
       </div></div>
 
       <div class="flip"><div class="flip-in">
         <div class="face front"><div class="kind">Measurement · AI</div><h3>AI in health measurement</h3><div class="gap-l">The gap</div>
           <p>Language models are entering patient questionnaires with no account of how they bend the answers.</p>
-          <div class="foot"><div class="tags"><span>PROMs</span><span>TSE</span></div><button class="turn" type="button">Flip ↻</button></div></div>
-        <div class="face back"><div class="lab">How</div><p>Mapped each stage of answering a question onto measurement error to locate where an LLM can distort it.</p>
-          <div class="lab">Impact</div><p>Specific validity threats at each stage, and proof that survey theory already has the tools to test them.</p>
-          <div class="foot"><a class="open" href="https://github.com/klinares/UM-IHC_summer_2025">Open on GitHub →</a><button class="turn" type="button">↺</button></div></div>
+          <div class="foot"><div class="tags"><span>PROMs</span><span>TSE</span></div><button class="turn" type="button">See the impact</button></div></div>
+        <div class="face back"><h3>AI in health measurement</h3><div class="lab">Impact</div><p class="imp">Specific validity threats at each stage, and proof that survey theory already has the tools to test them.</p>
+          <div class="lab quiet">How</div><p>Mapped each stage of answering a question onto measurement error to locate where an LLM can distort it.</p>
+          <div class="foot"><a class="open" href="https://github.com/klinares/UM-IHC_summer_2025">Open on GitHub →</a><button class="turn" type="button">Back</button></div></div>
       </div></div>
 
       <div class="flip"><div class="flip-in">
         <div class="face front"><div class="kind">Machine learning · Health</div><h3>MMR vaccine dropout</h3><div class="gap-l">The gap</div>
           <p>Programs need to know which children are likely to drop out of measles vaccination.</p>
-          <div class="foot"><div class="tags"><span>XGBoost</span><span>MICS</span></div><button class="turn" type="button">Flip ↻</button></div></div>
-        <div class="face back"><div class="lab">How</div><p>Five classifiers on UNICEF survey data enriched with provincial indicators, tuned with cross-validation.</p>
-          <div class="lab">Impact</div><p>A dropout risk profile for low-resource settings: population density and household traits lead.</p>
-          <div class="foot"><a class="open" href="https://github.com/klinares/MMR_dropout_XGBoost">Open on GitHub →</a><button class="turn" type="button">↺</button></div></div>
+          <div class="foot"><div class="tags"><span>XGBoost</span><span>MICS</span></div><button class="turn" type="button">See the impact</button></div></div>
+        <div class="face back"><h3>MMR vaccine dropout</h3><div class="lab">Impact</div><p class="imp">A dropout risk profile for low-resource settings: population density and household traits lead.</p>
+          <div class="lab quiet">How</div><p>Five classifiers on UNICEF survey data enriched with provincial indicators, tuned with cross-validation.</p>
+          <div class="foot"><a class="open" href="https://github.com/klinares/MMR_dropout_XGBoost">Open on GitHub →</a><button class="turn" type="button">Back</button></div></div>
       </div></div>
 
       <div class="flip"><div class="flip-in">
         <div class="face front"><div class="kind">Multilevel models</div><h3>Moneyball FC</h3><div class="gap-l">The gap</div>
           <p>Players move between clubs, so their value can't be modeled one club at a time.</p>
-          <div class="foot"><div class="tags"><span>lme4</span><span>Crossed effects</span></div><button class="turn" type="button">Flip ↻</button></div></div>
-        <div class="face back"><div class="lab">How</div><p>A cross-classified model with players and clubs as crossed random effects, 2013 to 2024.</p>
-          <div class="lab">Impact</div><p>Value peaks near age 27; within-club playing time carries a 42% premium per SD.</p>
-          <div class="foot"><a class="open" href="https://github.com/klinares/Moneyball_FC">Open on GitHub →</a><button class="turn" type="button">↺</button></div></div>
+          <div class="foot"><div class="tags"><span>lme4</span><span>Crossed effects</span></div><button class="turn" type="button">See the impact</button></div></div>
+        <div class="face back"><h3>Moneyball FC</h3><div class="lab">Impact</div><p class="imp">Value peaks near age 27; within-club playing time carries a 42% premium per SD.</p>
+          <div class="lab quiet">How</div><p>A cross-classified model with players and clubs as crossed random effects, 2013 to 2024.</p>
+          <div class="foot"><a class="open" href="https://github.com/klinares/Moneyball_FC">Open on GitHub →</a><button class="turn" type="button">Back</button></div></div>
       </div></div>
 
       <div class="flip"><div class="flip-in">
         <div class="face front"><div class="kind">Pipeline</div><h3>Membership survey pipeline</h3><div class="gap-l">The gap</div>
           <p>A membership club needed survey results it could host and reread without an analyst.</p>
-          <div class="foot"><div class="tags"><span>Quarto</span><span>Dashboard</span></div><button class="turn" type="button">Flip ↻</button></div></div>
-        <div class="face back"><div class="lab">How</div><p>One reproducible project: labelled SPSS in, cleaning and codebook, a Word briefing and a static dashboard out.</p>
-          <div class="lab">Impact</div><p>A full deliverable any static web host can serve, with no server to maintain.</p>
-          <div class="foot"><a class="open" href="https://github.com/klinares/ask-the-rotarians">Open on GitHub →</a><button class="turn" type="button">↺</button></div></div>
+          <div class="foot"><div class="tags"><span>Quarto</span><span>Dashboard</span></div><button class="turn" type="button">See the impact</button></div></div>
+        <div class="face back"><h3>Membership survey pipeline</h3><div class="lab">Impact</div><p class="imp">A full deliverable any static web host can serve, with no server to maintain.</p>
+          <div class="lab quiet">How</div><p>One reproducible project: labelled SPSS in, cleaning and codebook, a Word briefing and a static dashboard out.</p>
+          <div class="foot"><a class="open" href="https://github.com/klinares/ask-the-rotarians">Open on GitHub →</a><button class="turn" type="button">Back</button></div></div>
       </div></div>
 
       <div class="flip"><div class="flip-in">
         <div class="face front"><div class="kind">Found data</div><h3>Civilian impact in Gaza</h3><div class="gap-l">The gap</div>
           <p>No probability sample can reach the affected population.</p>
-          <div class="foot"><div class="tags"><span>Scraping</span><span>Coverage</span></div><button class="turn" type="button">Flip ↻</button></div></div>
-        <div class="face back"><div class="lab">How</div><p>Extracted an open incident archive record by record and built a frame from it.</p>
-          <div class="lab">Impact</div><p>Usable data where surveys can't go, with its coverage and reporting bias stated up front.</p>
-          <div class="foot"><a class="open" href="https://github.com/klinares/airwars_scraping_project">Open on GitHub →</a><button class="turn" type="button">↺</button></div></div>
+          <div class="foot"><div class="tags"><span>Scraping</span><span>Coverage</span></div><button class="turn" type="button">See the impact</button></div></div>
+        <div class="face back"><h3>Civilian impact in Gaza</h3><div class="lab">Impact</div><p class="imp">Usable data where surveys can't go, with its coverage and reporting bias stated up front.</p>
+          <div class="lab quiet">How</div><p>Extracted an open incident archive record by record and built a frame from it.</p>
+          <div class="foot"><a class="open" href="https://github.com/klinares/airwars_scraping_project">Open on GitHub →</a><button class="turn" type="button">Back</button></div></div>
       </div></div>
 
       <div class="flip"><div class="flip-in">
         <div class="face front"><div class="kind">Visualization</div><h3>Dog Breed Explorer</h3><div class="gap-l">The gap</div>
           <p>Breed data is easy to find and hard for a non-specialist to compare.</p>
-          <div class="foot"><div class="tags"><span>ggplot2</span><span>Dashboard</span></div><button class="turn" type="button">Flip ↻</button></div></div>
-        <div class="face back"><div class="lab">How</div><p>A dashboard of 391 breeds with small multiples and a side-by-side comparison tool.</p>
-          <div class="lab">Impact</div><p>Comparisons a general audience can make in seconds.</p>
-          <div class="foot"><a class="open" href="https://github.com/klinares/Who_let_the_dogs_stat">Open on GitHub →</a><button class="turn" type="button">↺</button></div></div>
+          <div class="foot"><div class="tags"><span>ggplot2</span><span>Dashboard</span></div><button class="turn" type="button">See the impact</button></div></div>
+        <div class="face back"><h3>Dog Breed Explorer</h3><div class="lab">Impact</div><p class="imp">Comparisons a general audience can make in seconds.</p>
+          <div class="lab quiet">How</div><p>A dashboard of 391 breeds with small multiples and a side-by-side comparison tool.</p>
+          <div class="foot"><a class="open" href="https://github.com/klinares/Who_let_the_dogs_stat">Open on GitHub →</a><button class="turn" type="button">Back</button></div></div>
       </div></div>
     </div>
-    </details>
   </div>
 </section>
 
-<section class="band">
+<section class="band alt">
   <div class="wrap two">
     <div class="fade">
-      <div class="head"><span class="num">02</span><h2>Publications</h2></div>
+      <div class="head"><span class="num">03</span><h2>Publications</h2></div>
       <div class="pub"><span class="yr">In review</span><div>Linares, K. A. <b>Latent to Language: Psychometric context engineering for LLM-based imputation.</b> Social Science Computer Review. <a href="https://github.com/klinares/Latent_to_Language/blob/main/manuscript/final_paper_linares.pdf">Manuscript</a></div></div>
       <div class="pub"><span class="yr">2018</span><div>Willimack, D. K., Linares, K. A., Kriz, B., &amp; Beck, J. L. <b>Experimenting with alternative question designs for "other, specify" product information in establishment surveys.</b> Federal Committee on Statistical Methodology Research and Policy Conference, Washington, DC.</div></div>
       <div class="pub"><span class="yr">2015</span><div>Guan, S. S. A., Subrahmanyam, K., Linares, K. A., &amp; Cheng, R. <b>Beauty in the eye of the beholder? Attractiveness in a virtual world.</b> Cyberpsychology: Journal of Psychosocial Research on Cyberspace, 9(2). <a href="https://cyberpsychology.eu/article/view/4337">Article</a></div></div>
@@ -520,7 +454,7 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
       <div class="pub"><span class="yr">2011</span><div>Linares, K. A., Subrahmanyam, K., Cheng, R., &amp; Guan, S. A. <b>A second life within Second Life: Are virtual world users creating new selves and new lives?</b> International Journal of Cyber Behavior, Psychology and Learning, 1(3). <a href="https://doi.org/10.4018/ijcbpl.2011070104">DOI</a></div></div>
     </div>
     <div class="fade edu">
-      <div class="head"><span class="num">03</span><h2>Education</h2></div>
+      <div class="head"><span class="num">04</span><h2>Education</h2></div>
       <div><b>MS, Survey and Data Science</b>University of Maryland JPSM, with the University of Michigan Survey Research Center</div>
       <div><b>MA, Psychology</b>California State University, Los Angeles</div>
       <div><b>Postgraduate study, Human Development</b>University of Illinois Urbana-Champaign</div>
@@ -537,8 +471,20 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
 </section>
 
 <script>
-  document.querySelectorAll(".turn").forEach(b => b.addEventListener("click", () => b.closest(".flip").classList.toggle("on")));
-
+  // Flip cards: a click anywhere turns the card; the hidden side is inert, so Tab skips it.
+  document.querySelectorAll(".flip").forEach(card => {
+    const front = card.querySelector(".front"), back = card.querySelector(".back");
+    back.inert = true;
+    card.addEventListener("click", e => {
+      const btn = e.target.closest(".turn");
+      if (e.target.closest("a") || (!btn && getSelection().toString())) return;
+      const on = card.classList.toggle("on");
+      front.inert = on; back.inert = !on;
+      if (btn) (on ? back : front).querySelector(".turn").focus({ preventScroll:true });
+    });
+  });
+  const more = document.querySelector("[data-more]"), extra = document.querySelector(".cards.extra");
+  more.addEventListener("click", () => { extra.hidden = !extra.hidden; more.setAttribute("aria-expanded", !extra.hidden);
+    more.textContent = extra.hidden ? "Show 7 more projects" : "Show fewer"; });
 </script>
-<script src="/assets/network.js" defer></script>
 ```

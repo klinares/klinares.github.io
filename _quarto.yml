@@ -14,7 +14,6 @@ project:
     - assets/favicon.svg
     - assets/site.js
     - assets/film.js
-    - assets/network.js
     - assets/methods.js
 
 website:
