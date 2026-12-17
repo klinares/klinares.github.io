@@ -38,6 +38,8 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
   .film .role { display:block; font-size:18px; font-weight:500; color:var(--accent); margin-top:.35rem; letter-spacing:.01em; }
   .intro { color:var(--text-2); margin:1.4rem 0 0; }
   .intro + .intro { margin-top:.8rem; }
+  .intro a { color:var(--text); font-weight:600; text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:3px; }
+  .intro a:hover { color:var(--accent); }
   .intro b { color:var(--text); font-weight:600; }
   .tabs { margin:1.6rem 0 0; padding:0; list-style:none; display:grid; gap:.55rem; }
   .tabs li { display:grid; grid-template-columns:7.5rem 1fr; gap:.8rem; align-items:baseline; color:var(--text-2); font-size:15px; }
@@ -159,8 +161,9 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
   <div class="wrap" style="width:100%">
     <div class="film-copy fade">
       <h1 class="name">Kevin Linares<span class="deg">, M.S., M.A.</span></h1>
-      <p class="intro">I was born and raised in Southern California. One terrifying experience in my neighborhood, the 1992 Los Angeles riots, solidified my curiosity about how social forces shape human behavior and political attitudes. Each step of my training, coupled with my life experiences, guides how I integrate AI into survey research.</p>
-      <p class="intro">The kind of question I typically answer with data science: <b>how do we measure what people think and feel before it turns into what they do?</b></p>
+      <p class="intro">I was born and raised in Southern California, and I was a child when the 1992 Los Angeles riots reached my neighborhood. I learned early that attitudes build long before anyone acts on them. My work asks how social forces shape <b>what people think and feel, and how to measure it before it turns into what they do.</b></p>
+      <p class="intro">Life and training across cultures taught me that the same question can mean different things to different people. So I treat every answer as evidence to be tested, whether it comes from a person or a model.</p>
+      <p class="intro">That is how I bring AI into survey research: to <a href="https://github.com/klinares/DrSvyR/tree/main/QuestionR">evaluate questionnaires</a> before they reach the field, <a href="https://github.com/klinares/Latent_to_Language">impute the answers</a> people leave blank, and <a href="https://github.com/klinares/DrSvyR/tree/main/svysegment">label the segments</a> a model finds. AI drafts, survey science tests, and a person decides.</p>
       <ol class="path">
         <li><span class="dot"></span><div><b>Behavioral scientist</b><span>Cross-cultural psychology, psychometrics, community health research</span>
           <em>Wrote survey questions from fieldwork in a virtual world, and tested Spanish and English versions so they ask the same thing. Showed that a gender gap on a child behavior questionnaire came mostly from how adults answered, not from the children. Built a health database of about 10,000 adolescents in Mexico.</em></div></li>
