@@ -56,7 +56,7 @@
 # ---- Measurement & latent variables ---------------------------------------
 
 - group: measurement
-  title: "WISE: Weighted Inference for Survey Estimation"
+  title: "WISE: Weighted Inference Survey Estimation"
   repo: https://github.com/klinares/weighted_inference_survey_estimation
   summary: >-
     Latent class and confirmatory factor analysis for complex survey data, with one
@@ -273,13 +273,18 @@
     - {label: "LLM Assistant", kind: ai}
 
 - group: found
-  title: "Open-Source Data Analysis of Civilian Impact in Gaza"
+  title: "Civilian Harm in Gaza: Open-Source Data Analysis"
   repo: https://github.com/klinares/airwars_scraping_project
   summary: >-
-    Web scraping and visualization of the Airwars open-source incident archive: open
-    data standing in where probability sampling of an affected population is
-    infeasible, with the coverage and reporting-bias questions that follow.
-  facts: "incident-level extraction  ·  frame construction  ·  JPSM data-visualization course"
+    Official casualty counts in Gaza do not separate civilians, and the open-source record
+    from Airwars (a UK-based non-profit that documents civilian harm) sat in hundreds of web
+    pages no one could analyze. I scraped every incident page into a public SQLite database,
+    geocoded attack sites (schools, hospitals, places of worship, refugee camps), scored each
+    incident report's emotional tone with a language model, and clustered incidents.
+    Adjusted for population size, children's share of casualties rises from 27% to 40%.
+  facts: "859 incidents  ·  11,217 civilian casualties  ·  hierarchical clustering, k = 3"
+  links:
+    - {text: "Report", href: "https://klinares.github.io/airwars_scraping_project/documentation/gaza_incidents_report.html"}
   tags:
     - {label: "R", kind: r}
     - {label: "Web Scraping", kind: stat}

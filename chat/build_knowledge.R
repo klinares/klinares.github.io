@@ -12,15 +12,19 @@ strip_html <- function(x) gsub("\\s+", " ", gsub("<[^>]+>", "", x %||% ""))
 `%||%` <- function(a, b) if (is.null(a) || length(a) == 0) b else a
 md_links <- function(x) gsub("\\[([^]]+)\\]\\(([^)]+)\\)", "\\1", x)
 
-# About: the markdown lines of index.qmd, outside the front matter and the ```{=html} blocks.
-lines <- readLines("index.qmd", encoding = "UTF-8", warn = FALSE)
-fm_end <- which(lines == "---")[2]
-lines <- lines[(fm_end + 1):length(lines)]
-in_html <- FALSE; about <- character()
-for (l in lines) {
-  if (startsWith(l, "```")) { in_html <- !in_html; next }
-  if (!in_html && nzchar(trimws(l))) about <- c(about, md_links(l))
-}
+# About: the hero of index.qmd: its intro paragraphs and the three-step path.
+page <- paste(readLines("index.qmd", encoding = "UTF-8", warn = FALSE), collapse = "\n")
+grab <- function(re) regmatches(page, gregexpr(paste0("(?s)", re), page, perl = TRUE))[[1]]
+intro <- strip_html(sub('^<p class="intro">', "", grab('<p class="intro">.*?</p>')))
+steps <- grab('<li><span class="dot"></span><div>.*?</div></li>')
+steps <- vapply(steps, function(s) {
+  b <- strip_html(sub("(?s).*?<b>(.*?)</b>.*", "\\1", s, perl = TRUE))
+  sp <- strip_html(sub("(?s).*?</b><span>(.*?)</span>.*", "\\1", s, perl = TRUE))
+  em <- strip_html(sub("(?s).*?<em>(.*?)</em>.*", "\\1", s, perl = TRUE))
+  paste0("- ", b, ": ", sp, ". ", em)
+}, "", USE.NAMES = FALSE)
+stopifnot(length(intro) >= 1, length(steps) == 3)
+about <- c(intro, "", "My path:", steps)
 
 groups <- c(featured = "Featured", measurement = "Measurement & latent variables", design = "Sample design",
             found = "Found data & language models", modeling = "Modeling, ML & visualization")
@@ -49,7 +53,7 @@ out <- c(
   "",
   "## Credentials",
   "",
-  "- MS in Survey and Data Science, University of Maryland Joint Program in Survey Methodology (JPSM), with the University of Michigan Survey Research Center. Cumulative GPA 3.96 across 18 SURV courses.",
+  "- MS in Survey and Data Science, University of Maryland Joint Program in Survey Methodology (JPSM), with the University of Michigan Survey Research Center (18 SURV courses).",
   "- MA in Psychology, California State University, Los Angeles.",
   "- Postgraduate work in Human Development, University of Illinois Urbana-Champaign.",
   "",

@@ -2,17 +2,17 @@
 
 ## About me
 
-I am a survey methodologist working at the intersection of measurement science, probability sampling, and applied data science. My research training comes through the **University of Maryland Joint Program in Survey Methodology (JPSM)** and the **University of Michigan Survey Research Center**, where I earned an **MS in Survey and Data Science**; I also hold an **MA in Psychology** from **California State University, Los Angeles**, and completed postgraduate work in **Human Development** at the **University of Illinois Urbana-Champaign**.
-My work spans probability sample design, latent variable modeling, multilevel and Bayesian methods, and the responsible integration of machine learning and large language models into survey research workflows. My methodological foundation rests on the **Total Survey Error (TSE) framework** developed by Groves and colleagues, extended through the **Total Error Framework (TEF)** of Amaya, Biemer, and Kinyon (2020), which adapts TSE to non-probability and Big Data sources such as social media, administrative records, and AI-generated content. The methods atlas lays that foundation out interactively.
-I am especially interested in measurement validity (how new tools affect what we are actually measuring) and in building reproducible, transparent analytic pipelines that make methodological decisions easy to audit. Most of it is built in **R**, around the tidyverse, and rendered through **Quarto** and **Shiny**.
-::: {#featured}
-:::
-::: {#all-projects}
-:::
+I am a survey methodologist working at the intersection of psychology, AI, and data science. My research question: how can AI help us measure what people think without distorting it?
+The total survey error framework guides my approach: find where error enters, then test whether AI reduces it. I apply it to evaluating questionnaires, imputing missing answers, and labeling segments.
+
+My path:
+- Behavioral scientist: Cross-cultural psychology, psychometrics, community health research. How culture, wording and context shape an answer.
+- Survey statistician: Sampling, weighting, small area estimation, total survey error. Reaching people who are hard to count, and saying how sure we are.
+- Data scientist: MS in Survey and Data Science. Bayesian models, machine learning and LLMs, tested before they are trusted.
 
 ## Credentials
 
-- MS in Survey and Data Science, University of Maryland Joint Program in Survey Methodology (JPSM), with the University of Michigan Survey Research Center. Cumulative GPA 3.96 across 18 SURV courses.
+- MS in Survey and Data Science, University of Maryland Joint Program in Survey Methodology (JPSM), with the University of Michigan Survey Research Center (18 SURV courses).
 - MA in Psychology, California State University, Los Angeles.
 - Postgraduate work in Human Development, University of Illinois Urbana-Champaign.
 
@@ -34,7 +34,7 @@ I am especially interested in measurement validity (how new tools affect what we
 - Links: Manuscript (PDF) <https://github.com/klinares/Latent_to_Language/blob/main/manuscript/final_paper_linares.pdf>
 - Tags: R, Psychometrics, LLM Imputation, Multiple Imputation, Quarto
 
-### WISE: Weighted Inference for Survey Estimation
+### WISE: Weighted Inference Survey Estimation
 - Area: Measurement & latent variables
 - Repository: https://github.com/klinares/weighted_inference_survey_estimation
 - Summary: Latent class and confirmatory factor analysis for complex survey data, with one stratified jackknife (JKn) replicate design generating every standard error, from the measurement model through domain estimates and the corrections applied to them.
@@ -42,13 +42,21 @@ I am especially interested in measurement validity (how new tools affect what we
 - Detail: Replication rather than linearization, so new statistics need no new variance code. Neither arm chooses the number of segments or factors: each renders the search evidence and waits for the analyst's number in the config. Both reports print the ratio of the design-based standard error to the default one, parameter by parameter and cell by cell.
 - Tags: R / survey, Latent Class Analysis, CFA / lavaan, JKn Replication, Quarto
 
-### DrSvyR: A Survey Methodologist You Can Consult
+### DrSvyR svysegment: Respondent Types With Design-Based Intervals
 - Area: Measurement & latent variables
-- Repository: https://github.com/klinares/DrSvyR
-- Summary: An R package and Shiny app that finds segments in a battery of survey questions, with standard errors that respect the sampling design, an AI methodologist that comments but cannot overrule, and a log of who decided what.
-- Key numbers: 200 starts per candidate K  ·  analyst signs every decision  ·  SPSS / Stata in, report + data out
-- Detail: Protocol is enforced in code (a single-PSU stratum halts the run; the classification table is rebuilt inside every replicate), and the analyst enters the number of classes before the model offers a view. Numbers are validated against the WISE reference implementation. Delivers a self-contained report, the survey file with segment membership, a re-runnable spec, and the decision log.
+- Repository: https://github.com/klinares/DrSvyR/tree/main/svysegment
+- Summary: A Shiny tool that finds a small number of respondent types in a battery of survey questions with a weighted latent class model, and compares them across groups with intervals built from the design the file records.
+- Key numbers: 200 starts per candidate K  ·  analyst confirms every decision  ·  SPSS / Stata in, report + data out
+- Detail: One of the four DrSvyR tools, which share one engine: a chat interviews the analyst and fills the fields, R checks every value and computes every number, and nothing that can change a result applies until the analyst presses Confirm. Protocol is enforced in code (a single-PSU stratum halts the run; the classification table is rebuilt inside every replicate), and the analyst picks the number of segments. A test run on a public LAPOP survey reproduces two saved sets of results exactly.
 - Tags: R / Shiny, Latent Class Analysis, Design-Based SEs, LLM Assistant
+
+### DrSvyR QuestionR: Expert Review and Item Writing for Questionnaires
+- Area: Measurement & latent variables
+- Repository: https://github.com/klinares/DrSvyR/tree/main/QuestionR
+- Summary: A Shiny tool that puts a language model in the role of an expert reviewer and item writer, aimed at measurement error that comes from the questionnaire itself: wording, response options and order.
+- Key numbers: evaluate or write  ·  1 to 10 items per run  ·  every prompt steered by written rules
+- Detail: The analyst gives the brief (research question, population, country, mode) and confirms what the model is told before Run. A review gives a bottom line and one row per question (Fix, Consider, None found); written items show what the editor changed. Every call is steered by text files grounded in survey methodology, and every result is labelled an expert-review appraisal or a first draft. It is not a pretest.
+- Tags: R / Shiny, Questionnaire Design, Measurement Error, LLM Review
 
 ### UM-IHC Summer 2025: AI in Survey & Health Measurement
 - Area: Measurement & latent variables
@@ -98,7 +106,7 @@ I am especially interested in measurement validity (how new tools affect what we
 - Detail: The unit is the paragraph, not the document. A language model drafts names for the topics the statistical model found and codes stance, but never decides what the topics are. Stance estimates separate salience from direction, use intervals clustered by document, and come with a hand-coded agreement check (Cohen's kappa).
 - Tags: R, Topic Models (STM), Stance Detection, Quarto
 
-### RAG Time: An AI Survey Methodologist
+### DrSvyR SurvAI Expert: An AI Survey Methodologist
 - Area: Found data & language models
 - Repository: https://github.com/klinares/DrSvyR/tree/main/SurvAI_Expert
 - Summary: A retrieval-augmented Shiny assistant that answers survey-methodology questions only over indexed JPSM coursework and two open survey textbooks, citing its sources and auditing every formula and citation against them.
@@ -106,11 +114,20 @@ I am especially interested in measurement validity (how new tools affect what we
 - Detail: Vector and keyword search in DuckDB with rank fusion; answers render LaTeX and end with an audit line that flags anything not found in the retrieved sources. The weakest spot it reports is R-code questions, where models substitute a package for the course's own code.
 - Tags: R / Shiny, RAG, DuckDB
 
-### Open-Source Data Analysis of Civilian Impact in Gaza
+### DrSvyR chaRt: Publishable Charts From a Data File
+- Area: Modeling, ML & visualization
+- Repository: https://github.com/klinares/DrSvyR/tree/main/chaRt
+- Summary: A Shiny tool that reads one data file, builds its data dictionary with the analyst, and draws charts that follow written visualization rules, changed in plain words and exported as a dashboard page, a codebook and the R code that redraws every chart.
+- Key numbers: summary statistics with no model  ·  seven chart styles  ·  every number in a headline checked by R
+- Detail: Before any chart, the analyst confirms which values mean missing (R flags codes such as -99) and what one row is. The model proposes charts and drafts headlines; R computes the data behind each chart and refuses a headline whose numbers it cannot find there. The chat may quote only numbers the analyst typed or confirmed. No row of the file is sent to the model as text, and every chart describes the file, not a population.
+- Tags: R / Shiny, Data Visualization, LLM Assistant
+
+### Civilian Harm in Gaza: Open-Source Data Analysis
 - Area: Found data & language models
 - Repository: https://github.com/klinares/airwars_scraping_project
-- Summary: Web scraping and visualization of the Airwars open-source incident archive: open data standing in where probability sampling of an affected population is infeasible, with the coverage and reporting-bias questions that follow.
-- Key numbers: incident-level extraction  ·  frame construction  ·  JPSM data-visualization course
+- Summary: Official casualty counts in Gaza do not separate civilians, and the open-source record from Airwars (a UK-based non-profit that documents civilian harm) sat in hundreds of web pages no one could analyze. I scraped every incident page into a public SQLite database, geocoded attack sites (schools, hospitals, places of worship, refugee camps), scored each incident report's emotional tone with a language model, and clustered incidents. Adjusted for population size, children's share of casualties rises from 27% to 40%.
+- Key numbers: 859 incidents  ·  11,217 civilian casualties  ·  hierarchical clustering, k = 3
+- Links: Report <https://klinares.github.io/airwars_scraping_project/documentation/gaza_incidents_report.html>
 - Tags: R, Web Scraping, Data Visualization, Quarto
 
 ### Predicting MMR Vaccine Dropout in Afghan Children
