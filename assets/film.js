@@ -19,7 +19,10 @@
     { t: "Bayesian updating", s: "What we believed before, sharpened by new data." },
     { t: "The sampling distribution", s: "One mean per sample; together they make inference possible." },
   ];
-  const DUR = 8500;
+  const DUR = 8500;                 // scene length in film time
+  const SLOW = 0.55;                // film time runs at 55% of real time: calm, not distracting
+  const fnow = () => performance.now() * SLOW;
+  const hud = document.querySelector(".film-hud");
   let W = 0, H = 0, P = [], N = 0;
   let scene = 0, sceneStart = 0, playing = !reduce, visible = true, raf = 0, last = 0, switched = false;
   const mouse = { x: -1e4, y: -1e4 };
@@ -52,6 +55,11 @@
     const S = wide ? { x: W * 0.54, y: H * 0.14, w: W * 0.4, h: H * 0.66 } : { x: W * 0.08, y: H * 0.1, w: W * 0.84, h: H * 0.62 };
     plot = { x: S.x + 34, y: S.y + 8, w: S.w - 46, h: S.h - 40 };
     plot.b = plot.y + plot.h; plot.r = plot.x + plot.w;
+    // Wide screens: the caption and controls sit in the space under the chart, not under the intro.
+    if (hud) {
+      hud.classList.toggle("under", wide);
+      hud.style.cssText = wide ? `left:${plot.x}px;width:${plot.w}px;top:${plot.b + 30}px;right:auto;bottom:auto` : "";
+    }
   }
 
   function resize() {
@@ -100,7 +108,7 @@
   // ---------- scenes ----------
   function setScene(k, instant) {
     scene = (k + SCENES.length) % SCENES.length;
-    sceneStart = performance.now(); switched = false;
+    sceneStart = fnow(); switched = false;
 
     if (scene === 0) {
       P.forEach(p => { p.col = p.cls; });           // targets follow the rotation each frame
@@ -239,9 +247,10 @@
     }
   }
 
-  function frame(now) {
+  function frame(real) {
     raf = requestAnimationFrame(frame);
-    const dt = Math.min(48, now - (last || now)); last = now;
+    const rdt = Math.min(48, real - (last || real)); last = real;
+    const now = real * SLOW, dt = rdt * SLOW;
     if (!playing && now - sceneStart > DUR - 800) sceneStart = now - (DUR - 800);   // paused: hold the finished scene
     const t = now - sceneStart;
     if (reduce && t > 2500) { stop(); return; }
@@ -263,7 +272,7 @@
     ctx.clearRect(0, 0, W, H);
     overlay(t, now);
 
-    const k = (scene === 0 && t > 1200 ? 0.006 : 0.0016) * dt, damp = Math.pow(0.85, dt / 16), time = now * 0.001;
+    const k = (scene === 0 && t > 1200 ? 0.006 : 0.0016) * dt, damp = Math.pow(0.85, rdt / 16), time = now * 0.001;
     const drift = scene === 0 ? 0 : 0.5;
     for (const p of P) {
       p.vx += (p.tx + Math.sin(time * .7 + p.wob) * drift - p.x) * k;
@@ -297,7 +306,7 @@
   const ICON_PLAY = '<svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.5v9l7.5-4.5z"/></svg>';
   if (playBtn) {
     const sync = () => { playBtn.innerHTML = playing ? ICON_PAUSE : ICON_PLAY; playBtn.setAttribute("aria-label", playing ? "Pause animation" : "Play animation"); };
-    playBtn.addEventListener("click", () => { playing = !playing; if (playing) sceneStart = performance.now(); sync(); });
+    playBtn.addEventListener("click", () => { playing = !playing; if (playing) sceneStart = fnow(); sync(); });
     sync();
   }
 
