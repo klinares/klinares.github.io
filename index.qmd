@@ -293,17 +293,17 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
       <div class="flip"><div class="flip-in">
         <div class="face front">
           <div class="kind">Found data · AI</div>
-          <h3>Airwars</h3>
+          <h3>Civilian Harm in Gaza</h3>
           <div class="gap-l">The gap</div>
           <p>Official casualty counts in Gaza do not separate civilians, and the open-source record sat in hundreds of web pages no one could analyze.</p>
           <div class="foot"><div class="tags"><span>Scraping</span><span>SQLite</span><span>Clustering</span></div><button class="turn" type="button">See the impact</button></div>
         </div>
         <div class="face back">
-          <h3>Airwars</h3>
+          <h3>Civilian Harm in Gaza</h3>
           <div class="lab">Impact</div>
           <p class="imp">A public database of 859 incidents and 11,217 civilian casualties. Adjusted for population size, children's share of casualties rises from 27% to 40%.</p>
           <div class="lab quiet">How</div>
-          <p>Scraped every incident page, geocoded attack sites (schools, hospitals, camps), scored each report's tone with a language model, and clustered incidents.</p>
+          <p>Scraped every incident page from Airwars, the open-source monitor, geocoded attack sites (schools, hospitals, camps), scored each report's tone with a language model, and clustered incidents.</p>
           <div class="foot"><a class="open" href="https://github.com/klinares/airwars_scraping_project">Open on GitHub →</a><button class="turn" type="button">Back</button></div>
         </div>
       </div></div>
@@ -311,13 +311,13 @@ description: "Kevin Linares, M.S., M.A.: behavioral scientist, survey statistici
       <div class="flip"><div class="flip-in">
         <div class="face front">
           <div class="kind">Measurement · Design</div>
-          <h3>WISE</h3>
+          <h3>Weighted Inference Survey Estimation</h3>
           <div class="gap-l">The gap</div>
           <p>Latent class and factor models ignore the survey design and understate uncertainty.</p>
           <div class="foot"><div class="tags"><span>LCA</span><span>CFA</span><span>Replicates</span></div><button class="turn" type="button">See the impact</button></div>
         </div>
         <div class="face back">
-          <h3>WISE</h3>
+          <h3>Weighted Inference Survey Estimation</h3>
           <div class="lab">Impact</div>
           <p class="imp">Shows, parameter by parameter, how far the default error was off. New statistics need no new variance code.</p>
           <div class="lab quiet">How</div>
