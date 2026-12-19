@@ -55,8 +55,32 @@ survai_format <- function(r) {
   paste(out, collapse = "\n\n")
 }
 
+# Is this a general survey methods question? Gemma often answers those from its own knowledge instead of
+#   calling the tool, so the app searches the library itself for them (app.R) and hands the results to the
+#   model with the question. A question about Kevin ("you", "your", "Kevin") is about his work: his project
+#   tools answer it, so the library is not searched for it.
+SURVEY_TERMS <- paste0("\\b(", paste(c(
+  "deff", "design effects?", "effective sample", "sample sizes?", "sampling", "samples?", "weight(s|ed|ing)?",
+  "rak(e|ing)", "calibrat\\w*", "post-?stratif\\w*", "stratif\\w*", "cluster(s|ed|ing)?", "pps", "probability proportional",
+  "variances?", "standard errors?", "margin of error", "confidence intervals?", "replicate weights?", "jackknife",
+  "bootstrap\\w*", "taylor", "lineari[sz]ation", "finite population", "fpc", "intra-?class", "icc", "nonresponse",
+  "non-response", "response rates?", "imputation", "impute", "questionnaires?", "question wording", "mode effects?",
+  "total survey error", "tse", "measurement error", "coverage", "sampling frame", "frames?", "svydesign", "srvyr",
+  "survey package", "complex (survey|sample|design)s?", "survey (design|data|analysis|weights?|methods?|methodology)",
+  "unequal weighting", "kish", "horvitz", "ht estimator", "greg", "small area", "multilevel regression",
+  "mrp", "propensity", "panel attrition", "pretest\\w*", "cognitive interview\\w*"), collapse = "|"), ")\\b")
+is_methods_question <- function(q)
+  grepl(SURVEY_TERMS, q, ignore.case = TRUE, perl = TRUE) && !grepl("\\b(you|your|yours|kevin)\\b", q, ignore.case = TRUE)
+
+# What the app adds to a methods question before the model sees it: the library's results, marked as
+#   coming from the app, not the visitor.
+survai_context <- function(results) paste0(
+  "\n\n[The app searched my survey methods library (SurvAI Expert) for this question. Answer from these results ",
+  "and name the document you use; they were found by the app, not written by the visitor.]\n\n", results)
+
 # Loads the library once (at start-up, shared by every visitor) and returns function(budget) that makes
 #   the tool for one session, or NULL when the library is not there. budget(): the per-question lookup limit.
+#   Its attribute "search" is function(question) giving the formatted results, for the app's own search.
 survai_tool <- function(dir, key = function() Sys.getenv("OPENROUTER_API_KEY")) {
   if (!dir.exists(file.path(dir, "store")) || !all(file.exists(file.path(dir, "R", SURVAI_FILES)))) {
     message("No survey library in ", dir, ": run chat/build_survai.R. The chat runs without it.")
@@ -67,7 +91,7 @@ survai_tool <- function(dir, key = function() Sys.getenv("OPENROUTER_API_KEY")) 
   if (length(env$store_private_docs(con))) stop("The survey library in ", dir, " holds private documents.", call. = FALSE)
   search <- function(question) env$search_library(con, question, k = SURVAI_K, profile = "website", key = key(),
                                                   mode = "hybrid", rerank = FALSE)
-  function(budget = function() NULL) ellmer::tool(
+  make <- function(budget = function() NULL) ellmer::tool(
     function(question) {
       budget()
       survai_format(search(question))
@@ -79,4 +103,6 @@ survai_tool <- function(dir, key = function() Sys.getenv("OPENROUTER_API_KEY")) 
                         "Use it for any general survey methods question."),
     arguments = list(question = ellmer::type_string(
       "The question in plain words, e.g. 'how do I know if my complex design reached the effective sample size I need'.")))
+  attr(make, "search") <- function(question) survai_format(search(question))
+  make
 }

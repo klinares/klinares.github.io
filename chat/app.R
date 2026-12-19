@@ -95,7 +95,12 @@ server <- function(input, output, session) {
     if (day_count() >= PER_DAY)
       return(chat_append("chat", "I've answered a lot of questions today and I'm resting until tomorrow. The portfolio and GitHub have the details."))
     asked <<- asked + 1L; day_count(1L); lookups <<- 0L
-    stream <- client$stream_async(q, stream = "content")      # "content" lets shinychat show each lookup
+    prompt <- q
+    if (!is.null(SURVEY_TOOL) && is_methods_question(q)) {   # survai.R: the app searches the library itself
+      found <- tryCatch(attr(SURVEY_TOOL, "search")(q), error = function(e) { message("survey search failed: ", conditionMessage(e)); NULL })
+      if (!is.null(found)) prompt <- paste0(q, survai_context(found))
+    }
+    stream <- client$stream_async(prompt, stream = "content")  # "content" lets shinychat show each lookup
     promises::catch(chat_append("chat", stream), function(e) {
       message("chat call failed: ", conditionMessage(e))       # server log only
       chat_append("chat", "Sorry, I couldn't answer just now. Please try again in a moment.")
