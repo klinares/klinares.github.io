@@ -3,11 +3,12 @@
 #   chat/knowledge.md (built from the website's own files by chat/build_knowledge.R), follows
 #   chat/persona.md, and looks into his project repositories on GitHub with three tools (github.R):
 #   a search of their READMEs and docs (chat/corpus.rds, built by chat/build_corpus.R) and live
-#   listing and reading of any text file. Gemma 4 through OpenRouter; streaming with shinychat.
+#   listing and reading of any text file. For general survey methods questions it searches the public
+#   library of SurvAI Expert (survai.R, search_survey_library). Gemma 4 through OpenRouter; streaming with shinychat.
 #
-#   The key: the environment variable OPENROUTER_API_KEY, from chat/.Renviron, which is deployed
-#   with the app to shinyapps.io and git-ignored. It is read on the server only and never sent to
-#   the browser. Nothing committed to this repository holds it.
+#   The key: the environment variable OPENROUTER_API_KEY, set as a Variable of the content on Posit
+#   Connect Cloud (locally, from chat/.Renviron, git-ignored and never uploaded). It is read on the
+#   server only and never sent to the browser. Nothing committed to this repository holds it.
 #
 #   Run locally:  shiny::runApp("chat")   with OPENROUTER_API_KEY in your environment.
 
@@ -30,6 +31,8 @@ here <- function(f) {                    # works from the repo root and from ins
 }
 source(here("github.R"))
 INDEX <- load_corpus(here("corpus.rds"))   # READMEs and docs of every project repo (build_corpus.R)
+source(here("survai.R"))
+SURVEY_TOOL <- survai_tool(file.path(dirname(here("app.R")), "survai"))   # SurvAI's public library (build_survai.R), or NULL
 
 SYSTEM <- paste0(
   paste(readLines(here("persona.md"), encoding = "UTF-8", warn = FALSE), collapse = "\n"),
@@ -77,7 +80,10 @@ server <- function(input, output, session) {
   client <- new_client()
   asked <- 0L
   lookups <- 0L
-  client$set_tools(make_tools(INDEX, per_question = function() { lookups <<- lookups + 1L; lookups <= LOOKUPS_PER_QUESTION }))
+  per_question <- function() { lookups <<- lookups + 1L; lookups <= LOOKUPS_PER_QUESTION }
+  survey <- if (!is.null(SURVEY_TOOL))
+    list(SURVEY_TOOL(function() if (!per_question()) stop("Lookup limit for this question reached; answer with what you have.", call. = FALSE)))
+  client$set_tools(c(make_tools(INDEX, per_question = per_question), survey))
 
   observeEvent(input$chat_user_input, {
     q <- trimws(input$chat_user_input)

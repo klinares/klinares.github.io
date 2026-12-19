@@ -8,7 +8,7 @@
   document.querySelectorAll(".fade").forEach(el => io.observe(el));
 
   // Ask me: the hosted chat loads only when the visitor opens the panel.
-  const CHAT_URL = "https://klinares.shinyapps.io/chat/";
+  const CHAT_URL = "https://01a28f92-b023-584a-c721-a5bf4b7b0320.share.connect.posit.cloud/";
   const fab = Object.assign(document.createElement("button"), { className: "ask-fab", type: "button", textContent: "Ask me about my work" });
   const panel = document.createElement("div");
   panel.className = "ask-panel"; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "Ask me");

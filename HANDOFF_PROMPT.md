@@ -32,7 +32,7 @@ Read this whole prompt before you change anything.
   `#2d384c`, text `#eef1f6` / `#bcc4d3`, accent `#f08a62`), Inter everywhere, h2/h3 at 18px,
   italics forced off, mobile menu rules.
 - `assets/site.js`: current-page highlight in the menu, fade-in on scroll, the "Ask me" slide-up
-  panel (iframe `https://klinares.shinyapps.io/chat/?theme=dark`, loaded only when opened). Any
+  panel (iframe `https://01a28f92-b023-584a-c721-a5bf4b7b0320.share.connect.posit.cloud/?theme=dark`, loaded only when opened). Any
   element with `data-ask` opens it.
 - `assets/film.js`: the hero's statistics animation (4 scenes: latent classes, regression with its
   95% confidence band, Bayesian updating, sampling distribution of sample means). Plain-language
