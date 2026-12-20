@@ -3,8 +3,7 @@
 #   chat/knowledge.md (built from the website's own files by chat/build_knowledge.R), follows
 #   chat/persona.md, and looks into his project repositories on GitHub with three tools (github.R):
 #   a search of their READMEs and docs (chat/corpus.rds, built by chat/build_corpus.R) and live
-#   listing and reading of any text file. For general survey methods questions it searches the public
-#   library of SurvAI Expert (survai.R, search_survey_library). Gemma 4 through OpenRouter; streaming with shinychat.
+#   listing and reading of any text file. Gemma 4 through OpenRouter; streaming with shinychat.
 #
 #   The key: the environment variable OPENROUTER_API_KEY, set as a Variable of the content on Posit
 #   Connect Cloud (locally, from chat/.Renviron, git-ignored and never uploaded). It is read on the
@@ -31,8 +30,6 @@ here <- function(f) {                    # works from the repo root and from ins
 }
 source(here("github.R"))
 INDEX <- load_corpus(here("corpus.rds"))   # READMEs and docs of every project repo (build_corpus.R)
-source(here("survai.R"))
-SURVEY_TOOL <- survai_tool(file.path(dirname(here("app.R")), "survai"))   # SurvAI's public library (build_survai.R), or NULL
 
 SYSTEM <- paste0(
   paste(readLines(here("persona.md"), encoding = "UTF-8", warn = FALSE), collapse = "\n"),
@@ -80,10 +77,7 @@ server <- function(input, output, session) {
   client <- new_client()
   asked <- 0L
   lookups <- 0L
-  per_question <- function() { lookups <<- lookups + 1L; lookups <= LOOKUPS_PER_QUESTION }
-  survey <- if (!is.null(SURVEY_TOOL))
-    list(SURVEY_TOOL(function() if (!per_question()) stop("Lookup limit for this question reached; answer with what you have.", call. = FALSE)))
-  client$set_tools(c(make_tools(INDEX, per_question = per_question), survey))
+  client$set_tools(make_tools(INDEX, per_question = function() { lookups <<- lookups + 1L; lookups <= LOOKUPS_PER_QUESTION }))
 
   observeEvent(input$chat_user_input, {
     q <- trimws(input$chat_user_input)
@@ -95,12 +89,7 @@ server <- function(input, output, session) {
     if (day_count() >= PER_DAY)
       return(chat_append("chat", "I've answered a lot of questions today and I'm resting until tomorrow. The portfolio and GitHub have the details."))
     asked <<- asked + 1L; day_count(1L); lookups <<- 0L
-    prompt <- q
-    if (!is.null(SURVEY_TOOL) && is_methods_question(q)) {   # survai.R: the app searches the library itself
-      found <- tryCatch(attr(SURVEY_TOOL, "search")(q), error = function(e) { message("survey search failed: ", conditionMessage(e)); NULL })
-      if (!is.null(found)) prompt <- paste0(q, survai_context(found))
-    }
-    stream <- client$stream_async(prompt, stream = "content")  # "content" lets shinychat show each lookup
+    stream <- client$stream_async(q, stream = "content")      # "content" lets shinychat show each lookup
     promises::catch(chat_append("chat", stream), function(e) {
       message("chat call failed: ", conditionMessage(e))       # server log only
       chat_append("chat", "Sorry, I couldn't answer just now. Please try again in a moment.")

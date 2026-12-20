@@ -43,15 +43,6 @@ The OpenRouter key lives only in the git-ignored `chat/.Renviron` that ships wit
 - **Limits** (top of `chat/app.R`): 20 questions per visit, 400 a day in all. Also set a credit limit
   on the OpenRouter key itself as the hard stop.
 
-### Survey methods questions (SurvAI Expert)
-
-For a general survey methods question the chat calls `search_survey_library` (`chat/survai.R`), which
-searches the **public** library of SurvAI Expert (`DrSvyR/SurvAI_Expert`, built without any private
-document) inside the chat's own R process: one embedding call per search (about $0.00001), keywords only
-without a key. The library and SurvAI's search code are copied into `chat/survai/` (git-ignored, about
-100 MB, deployed with the chat) by `Rscript --no-init-file chat/build_survai.R`; run it again after
-SurvAI's public store is rebuilt, then redeploy. Without `chat/survai/` the chat runs without the tool.
-
 ### Deploy (Posit Connect Cloud)
 
 The app runs at https://01a28f92-b023-584a-c721-a5bf4b7b0320.share.connect.posit.cloud/ (open, no sign-in)
@@ -60,14 +51,13 @@ https://connect.posit.cloud/linarek/content/01a28f92-b023-584a-c721-a5bf4b7b0320
 
 - The key is the content's Variable `OPENROUTER_API_KEY` on Connect. Locally it lives in `chat/.Renviron`
   (git-ignored), which is **not** uploaded: the deploy reads it and sends the value as the Variable.
-- To update the chat (new code, rebuilt `knowledge.md`, `corpus.rds` or `chat/survai/`), from inside `chat/`:
+- To update the chat (new code, or rebuilt `knowledge.md` / `corpus.rds`), from inside `chat/`:
 
   ```r
   readRenviron(".Renviron")
   rsconnect::deployApp(appDir = ".", appName = "ask-kevin", account = "linarek", server = "connect.posit.cloud",
-    appFiles = c("app.R", "github.R", "survai.R", "persona.md", "knowledge.md", "corpus.rds",
-                 list.files("www", recursive = TRUE, full.names = TRUE),
-                 list.files("survai", recursive = TRUE, full.names = TRUE)),
+    appFiles = c("app.R", "github.R", "persona.md", "knowledge.md", "corpus.rds",
+                 list.files("www", recursive = TRUE, full.names = TRUE)),
     envVars = "OPENROUTER_API_KEY", forceUpdate = TRUE)
   ```
 - Set a credit limit on the OpenRouter key as the hard spending stop.

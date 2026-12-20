@@ -9,5 +9,3 @@
 chat/.Renviron
 .Renviron
 chat/rsconnect/
-# SurvAI's public library and search code, copied by chat/build_survai.R and deployed with the chat.
-chat/survai/
